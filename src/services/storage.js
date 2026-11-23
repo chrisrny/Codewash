@@ -6,6 +6,7 @@ const NAMES_KEY = 'heroProfileNames_v1';
 const PARENT_KEY = 'heroParentStatus_v1';
 const OLD_SAVE_KEY = 'heroSkills_v23';
 const PHANTOM_KEY = 'phantomEvent_lastSpawn_v1';
+const LANGUAGE_KEY = 'heroLanguage_v1';
 
 function defaultNames() {
     return { 1: 'Player 1', 2: 'Player 2', 3: 'Player 3' };
@@ -104,4 +105,13 @@ export function loadPhantomLastSpawn() {
 
 export function savePhantomLastSpawn(time) {
     localStorage.setItem(PHANTOM_KEY, time.toString());
+}
+
+// La langue est la même pour les 3 profils
+export function loadLanguage() {
+    return localStorage.getItem(LANGUAGE_KEY) || 'en';
+}
+
+export function saveLanguage(code) {
+    localStorage.setItem(LANGUAGE_KEY, code);
 }

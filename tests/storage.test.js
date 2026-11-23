@@ -14,6 +14,8 @@ import {
     saveBorder,
     loadPhantomLastSpawn,
     savePhantomLastSpawn,
+    loadLanguage,
+    saveLanguage,
 } from '../src/services/storage.js';
 
 beforeEach(() => {
@@ -156,5 +158,17 @@ describe('phantom', () => {
     it('relit l heure de la dernière apparition', () => {
         savePhantomLastSpawn(1763460000000);
         expect(loadPhantomLastSpawn()).toBe(1763460000000);
+    });
+});
+
+describe('langue', () => {
+    it('anglais si aucune langue n a été choisie', () => {
+        expect(loadLanguage()).toBe('en');
+    });
+
+    it('relit la langue choisie', () => {
+        saveLanguage('fr');
+        expect(loadLanguage()).toBe('fr');
+        expect(localStorage.getItem('heroLanguage_v1')).toBe('fr');
     });
 });

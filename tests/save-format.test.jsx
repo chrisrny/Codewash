@@ -23,6 +23,7 @@ const KEYS = [
     'borderEffect_p1',
     'borderColor_p1',
     'phantomEvent_lastSpawn_v1',
+    'heroLanguage_v1',
 ];
 
 const SKILL_IDS = ['reading', 'math', 'writing', 'cleaning', 'memory', 'patterns'];
