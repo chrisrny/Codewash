@@ -77,10 +77,12 @@ import {
     loadBorderEffect,
     loadBorderColor,
     saveBorder,
+    loadLanguage,
+    saveLanguage,
 } from './services/storage';
 import { random } from './services/random';
 import { getToday } from './services/clock';
-import { t } from './i18n';
+import { t, setLanguage } from './i18n';
 
 // Parent verification privilege constants
 const PARENT_PRIVILEGE_LEVEL = 200;
@@ -144,6 +146,8 @@ const App = () => {
     const [lootBox, setLootBox] = useState(null);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+    const [language, setLanguageState] = useState(loadLanguage);
+    setLanguage(language); // t() utilise la langue choisie, tout le jeu se ré-affiche quand elle change
     const [isCosmeticsOpen, setIsCosmeticsOpen] = useState(false);
     const [isResetOpen, setIsResetOpen] = useState(false);
     const [isBugReportOpen, setIsBugReportOpen] = useState(false);
@@ -833,6 +837,12 @@ const App = () => {
         setActiveTheme(newTheme);
         setCurrentProfile(newId);
     };
+    const handleLanguageChange = (code) => {
+        saveLanguage(code);
+        setLanguageState(code);
+        playClick();
+    };
+
     const handleRenameProfile = (id, newName) => {
         setProfileNames((prev) => ({ ...prev, [id]: newName }));
     };
@@ -1186,6 +1196,8 @@ const App = () => {
                 parentStatus={parentStatus}
                 onParentVerified={handleParentVerified}
                 currentSkills={skills}
+                language={language}
+                onLanguageChange={handleLanguageChange}
             />
             <ResetModal isOpen={isResetOpen} onClose={() => setIsResetOpen(false)} onConfirm={handleReset} />
             <BugReportModal isOpen={isBugReportOpen} onClose={() => setIsBugReportOpen(false)} />

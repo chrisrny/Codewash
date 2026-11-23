@@ -1,7 +1,7 @@
 import React from 'react';
-import { Users, Music, Trash2, AlertTriangle } from 'lucide-react';
+import { Users, Music, Trash2, AlertTriangle, Languages } from 'lucide-react';
 import ProfileCard from '../profile/ProfileCard';
-import { t } from '../../i18n';
+import { t, getLanguages } from '../../i18n';
 
 const SettingsDrawer = ({
     isOpen,
@@ -18,6 +18,8 @@ const SettingsDrawer = ({
     parentStatus,
     onParentVerified,
     currentSkills,
+    language,
+    onLanguageChange,
 }) => (
     <div
         className={`fixed h-full w-[85%] md:w-[60%] bg-[#0f172a]/95 backdrop-blur-xl z-50 border-r-4 border-slate-700 shadow-2xl transition-transform duration-300 ease-in-out ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}
@@ -56,6 +58,28 @@ const SettingsDrawer = ({
                                     isParent={parentStatus && parentStatus[id]}
                                     onParentVerified={onParentVerified}
                                 />
+                            ))}
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 className="text-xl text-blue-300 mb-5 font-bold flex items-center gap-3 uppercase tracking-wider">
+                            <Languages size={20} /> {t('settings.language')}
+                        </h3>
+                        {/* Un bouton par fichier de src/i18n/ */}
+                        <div className="flex flex-wrap gap-3">
+                            {getLanguages().map((lang) => (
+                                <button
+                                    key={lang.code}
+                                    onClick={() => onLanguageChange(lang.code)}
+                                    className={`flex-1 p-3 rounded-lg border-2 font-bold text-lg transition-all ${
+                                        lang.code === language
+                                            ? 'border-yellow-400 text-yellow-400 bg-slate-800'
+                                            : 'border-slate-600 text-slate-300 bg-slate-900/50 hover:border-slate-400'
+                                    }`}
+                                >
+                                    {lang.name}
+                                </button>
                             ))}
                         </div>
                     </div>
