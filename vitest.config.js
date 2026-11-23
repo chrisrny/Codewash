@@ -14,14 +14,14 @@ export default defineConfig({
             // text : résumé dans le terminal / html : rapport navigable dans coverage/ / lcov : pour la CI
             // json-summary : lu par la CI pour afficher la coverage et les seuils dans le résumé du run
             reporter: ['text', 'html', 'lcov', 'json-summary'],
-            // Coverage mesurée le 17/11/2026 après les tests des mini-jeux, arrondie à l'inférieur :
+            // Coverage mesurée le 23/11/2026 après les tests du micro, arrondie à l'inférieur :
             // la CI échoue si elle baisse. On remonte ces chiffres dès qu'une PR de tests les dépasse,
             // on ne les baisse jamais sans l'écrire dans docs/DEBT.md.
             thresholds: {
-                lines: 63,
-                statements: 62,
-                branches: 58,
-                functions: 57,
+                lines: 74,
+                statements: 74,
+                branches: 66,
+                functions: 68,
             },
         },
     },
