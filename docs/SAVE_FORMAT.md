@@ -18,6 +18,7 @@ Le contrat entre le jeu et ce qu'il garde dans le localStorage. Toutes les lectu
 | `borderEffect_p{N}`         | Effet de bordure choisi (`"solid"`)                                                                       | `"solid"`                          |
 | `borderColor_p{N}`          | Couleur de la bordure (`"#FFD700"`)                                                                       | `"#FFD700"`                        |
 | `phantomEvent_lastSpawn_v1` | Heure de la dernière apparition du Phantom, en millisecondes                                              | `0`                                |
+| `heroLanguage_v1`           | Langue choisie dans les réglages, la même pour les 3 profils (`"fr"`). Écrite seulement quand on la change | `"en"`                             |
 
 Le jeu réécrit la save au démarrage, puis à chaque changement (niveau, thème, stats, profil...).
 
