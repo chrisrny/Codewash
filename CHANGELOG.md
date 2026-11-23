@@ -14,6 +14,7 @@ Chaque PR ajoute sa ligne ici, dans la même PR.
 
 ### Ajouté
 
+- Le jeu en français : `src/i18n/fr.json`, une liste des langues dans les réglages, et la langue gardée dans la sauvegarde (`heroLanguage_v1`). 7 tests (#40)
 - Traduction : `src/i18n/` avec `t()` et un fichier JSON par langue (`en.json`), 7 tests, et `docs/TRADUCTION.md` pour ajouter une langue (#38)
 - `src/utils/carouselStyle.js` : le style des cartes du carrousel sorti d'`App.jsx`, avec 6 tests (DEBT-01, #37)
 - `src/utils/profileLoader.js` : la lecture de la save sortie d'`App.jsx`, avec 12 tests (DEBT-01, #36)

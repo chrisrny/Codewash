@@ -16,7 +16,9 @@ import { t } from '../../i18n';
 
 - `src/i18n/index.js` trouve tout seul les fichiers JSON du dossier (avec `import.meta.glob` de Vite). Une nouvelle langue ne demande donc aucun changement de code.
 - Si un texte manque dans une langue, le jeu affiche le texte anglais. S'il manque partout, il affiche la clé (par exemple `menu.titel`) : on voit tout de suite l'erreur.
-- L'anglais est la langue par défaut.
+- L'anglais est la langue par défaut. Le joueur choisit sa langue dans les Réglages (le bouton engrenage en haut à gauche), avec un bouton par fichier de `src/i18n/`.
+- Le choix est gardé dans la clé `heroLanguage_v1` du localStorage (voir `docs/SAVE_FORMAT.md`), donc le jeu redémarre dans la bonne langue.
+- La langue est rangée dans un état de `App.jsx`. Quand elle change, React ré-affiche tout le jeu, et chaque `t()` donne le texte dans la nouvelle langue.
 
 ## 2. Le format d'un fichier de langue
 
@@ -38,7 +40,7 @@ import { t } from '../../i18n';
 1. Copier `src/i18n/en.json` en `src/i18n/xx.json`, où `xx` est le code de la langue (`fr`, `es`, `de`...).
 2. Changer `_name`, puis traduire chaque texte. Ne pas toucher aux clés ni aux `{...}`.
 3. Lancer `npm test`. Le test « chaque langue a tous les textes de en.json » dit quelle clé manque, ou quel `{param}` a été cassé.
-4. Lancer le jeu avec `npm run dev` et vérifier les textes trop longs pour les boutons.
+4. Lancer le jeu avec `npm run dev`. La langue apparaît toute seule dans la liste des Réglages. Vérifier les textes trop longs pour les boutons.
 
 ## 4. Ajouter un texte dans le jeu
 
@@ -68,6 +70,6 @@ Au 23/11, `t()` est utilisé dans `App.jsx`, les menus, les réglages, les popup
 - les textes des compétences affichés dans les mini-jeux : `fantasyName`, `actionName`, `taskDescription` de `SKILL_DATA`, et les noms par thème de `THEME_CONFIG` ;
 - les mini-jeux (`SkillCard.jsx`) et les questions des défis dans `App.jsx` (`Simon Says!`, `Spell it!`...) ;
 - les messages du micro. `Mic Off` sert aussi dans la logique de `SkillCard.jsx`, donc il sera traduit avec le service micro (DEBT-16) ;
-- les mots des mini-jeux de lecture et d'écriture : il faudra une liste de mots par langue, et un micro qui écoute dans la langue choisie.
+- les mots des mini-jeux de lecture et d'écriture : il faudra une liste de mots par langue, et un micro qui écoute dans la langue choisie. Pour l'instant, le micro écoute toujours en anglais (`en-US`), parce que les mots à lire sont encore en anglais.
 
 Ce qui reste en anglais exprès : les messages `console.error`, qui sont pour le développeur et pas pour le joueur.

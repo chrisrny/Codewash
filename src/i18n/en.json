@@ -39,6 +39,7 @@
 
   "settings.title": "Settings",
   "settings.selectFile": "Select File",
+  "settings.language": "Language",
   "settings.audio": "Audio Configuration",
   "settings.music": "Music Volume",
   "settings.sfx": "SFX Volume",
