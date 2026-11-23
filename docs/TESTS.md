@@ -5,7 +5,7 @@ Comment on teste CodeWash, et quel test protège quelle partie du jeu.
 ## 1. En bref
 
 - Outils : [Vitest](https://vitest.dev/) avec jsdom (un faux navigateur avec `localStorage`, `document` et `window`), et la coverage avec v8.
-- Les tests sont dans `tests/`, un fichier par partie du jeu. Il y en a 192 au 23/11.
+- Les tests sont dans `tests/`, un fichier par partie du jeu. Il y en a 204 au 23/11.
 - La CI lance `npm run coverage` sur chaque PR. Si un test casse ou si la coverage passe sous les seuils, on ne merge pas.
 
 ```bash
@@ -69,6 +69,7 @@ Les 7 autres tests de `save.test.jsx` n'ont pas bougé pendant ce refacto. C'est
 | Format de la save (contrat)         | `tests/save-format.test.jsx` (3)            | Une save complète relue sans perte, les champs et les clés de `docs/SAVE_FORMAT.md` | Arthur |
 | Lecture de la save                  | `tests/profileLoader.test.js` (12)          | Compétences neuves, vieilles saves complétées, thème et stats par défaut        | Arthur |
 | Carrousel des compétences           | `tests/carouselStyle.test.js` (6)           | Place, taille, opacité et clic des 7 cartes, avec et sans combat                | Arthur |
+| Micro et combat de lecture          | `tests/speech.test.jsx` (12)                | Avec un faux micro : le bon mot fait perdre de la vie au mob, mauvais mot, micro refusé, pas de micro. Plus les fonctions de `speech.js` | Arthur |
 | Traduction                          | `tests/i18n.test.js` (10)                   | `t()`, les `{params}`, le retour à l'anglais, chaque langue a toutes les clés, chaque succès / thème / badge a son texte | Arthur |
 | Changer de langue                   | `tests/language.test.jsx` (5)               | Les boutons de langue dans les réglages, le jeu passe en français, la langue est sauvegardée et relue au démarrage | Arthur |
 | XP et niveaux                       | `tests/xp-levels.test.js` (10)              | XP pour passer un niveau, XP gagnée, mob / miniboss / boss, difficulté attendue | Arthur |
@@ -139,17 +140,18 @@ Mesurée avec `npm run coverage` le 23/11 :
 
 | Fichier                                  | Lignes | Branches |
 | ---------------------------------------- | ------ | -------- |
-| Tout `src/`                              | 66,4 % | 61,4 %   |
+| Tout `src/`                              | 74,9 % | 66,7 %   |
 | `src/services/` (storage, random, clock) | 100 %  | 100 %    |
 | `src/utils/` profileLoader, carouselStyle | 100 %  | 100 %    |
 | `src/i18n/index.js`                      | 100 %  | 100 %    |
+| `src/services/speech.js`                 | 100 %  | 100 %    |
 | `src/components/skills/SkillCard.jsx`    | 91,2 % | 81,8 %   |
 | `src/utils/gameUtils.js`                 | 88,1 % | 74,7 %   |
-| `src/App.jsx`                            | 27,3 % | 17,8 %   |
+| `src/App.jsx`                            | 50,9 % | 37,8 %   |
 
 Avec les tests des mini-jeux (#32), `SkillCard.jsx` est passé de 38,8 % à 91,2 % des lignes, et tout `src/` de 53,1 % à 64,9 %.
 
-Les seuils de la CI sont dans `vitest.config.js` : 63 % pour les lignes, 62 % pour les statements, 58 % pour les branches et 57 % pour les fonctions. On les remonte quand la coverage monte, et on ne les baisse jamais.
+Les seuils de la CI sont dans `vitest.config.js` : 74 % pour les lignes, 74 % pour les statements, 66 % pour les branches et 68 % pour les fonctions (remontés le 23/11 avec les tests du micro). On les remonte quand la coverage monte, et on ne les baisse jamais.
 
 ### Code nouveau et code modifié
 
@@ -160,5 +162,5 @@ Le but : 100 % des lignes nouvelles et 80 % des lignes modifiées couvertes par 
 
 ### Ce qui n'est pas encore bien testé
 
-- `App.jsx` (27 %) : le combat et l'écran principal. Il est découpé petit à petit, chaque morceau sorti arrive avec ses tests (la lecture de la save est déjà sortie dans `profileLoader.js` et le style du carrousel dans `carouselStyle.js`, les deux à 100 %). Sa coverage baisse à chaque morceau sorti, parce que ce qui part était bien testé.
+- `App.jsx` (51 %) : l'écran principal et une partie du combat. Les tests du micro lancent de vrais combats de lecture, ce qui a fait passer `App.jsx` de 27 % à 51 %. Il est découpé petit à petit, chaque morceau sorti arrive avec ses tests (la lecture de la save est déjà sortie dans `profileLoader.js` et le style du carrousel dans `carouselStyle.js`, les deux à 100 %). Sa coverage baisse à chaque morceau sorti, parce que ce qui part était bien testé.
 - `MenuDrawer_old.jsx` (0 %) : jamais utilisé, il va être supprimé.

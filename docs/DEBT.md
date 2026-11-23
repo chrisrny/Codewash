@@ -189,15 +189,16 @@ Ce que ça montre :
 
 On découpe `App.jsx` en petites PR. Chaque PR est mesurée juste avant et juste après, sur le même code.
 
-| Mesure                                           | Avant (20/11) | Après PR 1 : lecture de la save | Après PR 2 : carrousel (23/11) |
-| ------------------------------------------------ | ------------- | ------------------------------- | ------------------------------ |
-| Lignes de `App.jsx`                              | 1633          | 1505                            | 1474                           |
-| Fonctions avec une complexité > 10 (tout `src/`) | 14            | 13                              | 12                             |
-| dont dans `App.jsx`                              | 5             | 4                               | 3                              |
-| Plus grosse complexité dans `App.jsx`            | 31            | 24                              | 24                             |
-| Tests                                            | 156           | 168                             | 175                            |
-| Coverage (lignes)                                | 65,0 %        | 65,9 %                          | 66,1 %                         |
-| Duplication (jscpd)                              | 1,24 %        | 1,24 %                          | 1,23 %                         |
+| Mesure                                           | Avant (20/11) | Après PR 1 : lecture de la save | Après PR 2 : carrousel (23/11) | Après le micro : speech.js (23/11) |
+| ------------------------------------------------ | ------------- | ------------------------------- | ------------------------------ | ---------------------------------- |
+| Lignes de `App.jsx`                              | 1633          | 1505                            | 1474                           | 1464                               |
+| Fonctions avec une complexité > 10 (tout `src/`) | 14            | 13                              | 12                             | 12                                 |
+| dont dans `App.jsx`                              | 5             | 4                               | 3                              | 3                                  |
+| Plus grosse complexité dans `App.jsx`            | 31            | 24                              | 24                             | 24                                 |
+| Tests                                            | 156           | 168                             | 175                            | 204                                |
+| Coverage (lignes)                                | 65,0 %        | 65,9 %                          | 66,1 %                         | 74,9 %                             |
+| Coverage d'`App.jsx` (lignes)                    | 31,9 %        | 28,2 %                          | 27,3 %                         | 50,9 %                             |
+| Duplication (jscpd)                              | 1,24 %        | 1,24 %                          | 1,23 %                         | 1,02 %                             |
 
 - PR 1 : `loadSkills`, `loadTheme` et `loadStats` sortent dans `src/utils/profileLoader.js`, couvert à 100 % par `tests/profileLoader.test.js`. La boucle qui complète les vieilles saves avait une complexité de 31 : elle est coupée en 4 petites fonctions, toutes à 10 ou moins.
 - Le `try/catch` autour de cette boucle est enlevé : depuis #28, `storage.js` renvoie `null` pour une save cassée (DEBT-03), donc ce `catch` ne pouvait plus s'exécuter.
@@ -205,7 +206,10 @@ On découpe `App.jsx` en petites PR. Chaque PR est mesurée juste avant et juste
 - PR 2 : le style des cartes du carrousel sort dans `src/utils/carouselStyle.js`, couvert à 100 % par `tests/carouselStyle.test.js`. Les 20 ternaires imbriqués (hauteur, rotation, opacité) sont remplacés par 3 tableaux rangés par distance au centre. La fonction de la boucle passe de 16 de complexité à moins de 10. Avant de brancher `App.jsx`, l'ancien et le nouveau calcul ont été comparés sur les 7 cartes, avec et sans combat : 21 cas, aucune différence.
 - Avant la PR 2, `dev` avait 169 tests et 66,1 % de coverage : la #34 de Christ avait ajouté un test de son entre les deux PR.
 - La coverage des branches baisse un peu (61,7 % → 61,2 %) : les ternaires du carrousel étaient tous exécutés par les tests de rendu, et ils ont disparu. Il y a moins de branches testées, mais aussi moins de branches à tester. Le seuil de la CI (58 %) est loin.
-- À venir : PR 3, les petits affichages (fonds noirs, loot box, « YOU DIED »). Le combat (`handleSuccessHit`, complexité 17 et 24) reste pour la fin : il n'a pas encore assez de tests.
+- Le micro (DEBT-16) : la création du micro sort dans `src/services/speech.js`, à 100 %. Avant de toucher au code, 5 tests de caractérisation ont figé le micro dans le vrai jeu avec un faux micro (bon mot, mauvais mot, micro refusé, pas de micro). Ils n'ont pas changé pendant le refacto.
+- Entre la PR 2 et le micro, la traduction (#38 à #40) a ajouté 17 lignes à `App.jsx` (1474 → 1491). Le micro en enlève 27 (1491 → 1464). La complexité ne bouge pas : les fonctions du micro n'étaient pas au-dessus de 10.
+- Les tests du micro lancent de vrais combats de lecture : la coverage d'`App.jsx` passe de 27 % à 51 %, et le combat (`handleSuccessHit`) est maintenant en partie testé. Les seuils de la CI sont remontés à 74 / 74 / 66 / 68 %.
+- À venir : les petits affichages (fonds noirs, loot box, « YOU DIED »), puis le combat (`handleSuccessHit`, complexité 17 et 24), qui a maintenant des tests.
 
 ## 3. Liste de la dette
 
@@ -226,7 +230,7 @@ On découpe `App.jsx` en petites PR. Chaque PR est mesurée juste avant et juste
 | DEBT-13 | build-exe.yml | Une release est créée à chaque push sur main | Moyen | Moyen | 1h | 2 | Fini (release seulement sur tag `v*`) |
 | DEBT-14 | package.json | 31 vulnérabilités npm et vieilles dépendances | Moyen | Moyen | 1 jour | 2 | À faire |
 | DEBT-15 | BugReportModal.jsx | Le bouton bug report ne fait rien | Moyen | Haut | 1 jour | 2 | À faire |
-| DEBT-16 | App.jsx (micro) | Le micro marche que sur Chrome | Moyen | Moyen | 1 jour | 3 | À faire |
+| DEBT-16 | App.jsx (micro) | Le micro marche que sur Chrome | Moyen | Moyen | 1 jour | 3 | En cours : le micro passe par `src/services/speech.js` (testé à 100 % avec un faux micro), qui prend `SpeechRecognition` ou `webkitSpeechRecognition`. Sans micro (Firefox), le jeu ne plante pas et affiche « Mic not available ». Reste les textes du micro traduits et l'écoute en `fr-FR` (avec Christ, car ça touche `SkillCard.jsx`) |
 | DEBT-17 | gameUtils.js (generateMathProblem) | Une soustraction peut donner un résultat négatif (« 0 - 1 = ? ») alors que le code dit l'empêcher. Trouvé par les tests de caractérisation | Moyen | Moyen | 15 min | 2 | À faire |
 | DEBT-18 | gameUtils.js, achievementUtils.js, mobDisplayUtils.js, soundManager.js | Fonctions exportées jamais appelées : `getItemsForLength`, `recordLoginDate` (refaite en double dans App.jsx), `generateMobWithAura`, `playMobSay`, `UI_SOUND_NAMES` | Bas | Bas | 30 min | 3 | À faire |
 | DEBT-19 | build-exe.yml | Le .exe se build sur un runner Windows hébergé par GitHub (`windows-latest`), bloqué sur l'orga Epitech faute de crédits : pas de .exe ni de release possible en CI pour l'instant. Les runners self-hosted de l'école ne servent qu'à la CI | Moyen | Haut | Dépend de l'école | 2 | Bloqué |

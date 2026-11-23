@@ -37,11 +37,13 @@ When the battle ends (by closing the battle card), the microphone automatically 
 
 ## Technical Implementation
 
+Depuis la PR #42, le micro lui-même est dans `src/services/speech.js` (DEBT-16) : `isSpeechAvailable()`, `startRecognition(lang, events)`, `stopRecognition()`, `cleanSpokenText()` et `isCorrectWord()`. Il prend `SpeechRecognition` ou `webkitSpeechRecognition`. `App.jsx` garde ce que le jeu fait avec le micro (fonctions ci-dessous). Tests : `tests/speech.test.jsx`, avec un faux micro.
+
 ### Key Functions
 
 #### `startVoiceListener(targetId)`
 Initializes and starts the speech recognition engine:
-- Creates a new `webkitSpeechRecognition` instance
+- Calls `startRecognition('en-US', ...)` from `src/services/speech.js`
 - Configures continuous listening mode
 - Sets up event handlers for results, errors, and lifecycle events
 - Implements auto-restart logic to maintain continuous listening during battle

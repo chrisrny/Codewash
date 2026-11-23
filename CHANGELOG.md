@@ -14,6 +14,7 @@ Chaque PR ajoute sa ligne ici, dans la même PR.
 
 ### Ajouté
 
+- `src/services/speech.js` : le micro sorti d'`App.jsx`, avec 12 tests dont 5 sur le vrai jeu avec un faux micro (DEBT-16, #42)
 - `docs/adr/` : les décisions d'architecture, avec les 6 ADRs d'Arthur (tests de caractérisation, `storage.js`, hasard et heure, contrat de la save, découpage d'`App.jsx`, traduction) (#41)
 - Le jeu en français : `src/i18n/fr.json`, une liste des langues dans les réglages, et la langue gardée dans la sauvegarde (`heroLanguage_v1`). 7 tests (#40)
 - Traduction : `src/i18n/` avec `t()` et un fichier JSON par langue (`en.json`), 7 tests, et `docs/TRADUCTION.md` pour ajouter une langue (#38)
@@ -38,6 +39,7 @@ Chaque PR ajoute sa ligne ici, dans la même PR.
 
 ### Modifié
 
+- Seuils de coverage remontés à 74 % (lignes), 74 % (statements), 66 % (branches) et 68 % (fonctions). `App.jsx` passe de 27 % à 51 % grâce aux tests du micro (#42)
 - Traduction : les succès, les paliers, les thèmes, les badges et les effets de bordure n'ont plus de texte dans le code, tout est dans `en.json` (#39)
 - `App.jsx`, les menus, les réglages et les popups n'ont plus de texte en dur : 56 textes passent par `t()` (#38)
 - `App.jsx` : 31 lignes de moins, les 20 ternaires du carrousel sont remplacés par 3 tableaux (DEBT-01, #37)
