@@ -7,6 +7,7 @@ import ParentalVerificationModal from '../ui/ParentalVerificationModal';
 import MemoryGame from '../games/MemoryGame';
 import MathGame from '../games/MathGame';
 import PatternGame from '../games/PatternGame';
+import ReadingGame from '../games/ReadingGame';
 import WritingGame from '../games/WritingGame';
 import { gameProps } from '../games/gameContract';
 import {
@@ -16,7 +17,6 @@ import {
     BOSS_MOBS,
     MINIBOSS_MOBS,
     DIFFICULTY_IMAGES,
-    HOMOPHONES,
 } from '../../constants/gameData';
 import { calculateXPToLevel } from '../../utils/gameUtils';
 import { AURA_ADJECTIVES } from '../../utils/mobDisplayUtils';
@@ -24,8 +24,6 @@ import { t } from '../../i18n';
 
 const PRESTIGE_LEVEL_THRESHOLD = 20;
 
-// Voice recognition constants
-const MIN_SPOKEN_TEXT_LENGTH = 2;
 const SkillCard = ({
     config,
     data,
@@ -52,8 +50,6 @@ const SkillCard = ({
     const [isHit, setIsHit] = useState(false);
     const [isReadingWrong, setIsReadingWrong] = useState(false);
     const prevDamageCount = useRef(0);
-    const readingWordRef = useRef(null);
-    const prevSpokenTextRef = useRef('');
 
     // Parental verification modal state for Cleaning skill
     const [showParentalModal, setShowParentalModal] = useState(false);
@@ -206,34 +202,6 @@ const SkillCard = ({
         prevDamageCount.current = damageNumbers.length;
     }, [damageNumbers]);
 
-    // Detect wrong reading answer based on spoken text changes
-    useEffect(() => {
-        if (
-            config.challengeType === 'reading' &&
-            isBattling &&
-            spokenText &&
-            spokenText !== t('reading.listening') &&
-            spokenText !== t('reading.micOff')
-        ) {
-            // Check if spoken text changed
-            if (spokenText !== prevSpokenTextRef.current) {
-                if (challenge?.answer) {
-                    const homophones = HOMOPHONES[challenge.answer];
-                    const isCorrect =
-                        spokenText === challenge.answer || (homophones && homophones.includes(spokenText));
-                    // Assume wrong if text is substantial and doesn't match (including homophones)
-                    if (!isCorrect && spokenText.length >= MIN_SPOKEN_TEXT_LENGTH) {
-                        // Trigger wrong animation
-                        // eslint-disable-next-line react-hooks/set-state-in-effect
-                        setIsReadingWrong(true);
-                        setTimeout(() => setIsReadingWrong(false), 500);
-                    }
-                }
-                prevSpokenTextRef.current = spokenText;
-            }
-        }
-    }, [spokenText, config.challengeType, isBattling, challenge?.answer]);
-
     const showMob = !isBattling || config.id !== 'memory';
     const topSectionBaseClass =
         config.id === 'memory' && isBattling
@@ -354,35 +322,18 @@ const SkillCard = ({
                                                     challenge={challenge}
                                                     onSuccess={onMathSubmit}
                                                 />
+                                            ) : config.challengeType === 'reading' ? (
+                                                <ReadingGame
+                                                    challenge={challenge}
+                                                    isListening={isListening}
+                                                    spokenText={spokenText}
+                                                    isWrong={isReadingWrong}
+                                                    onWrongChange={setIsReadingWrong}
+                                                />
                                             ) : (
-                                                (() => {
-                                                    const word = challenge?.question.replace('Write: ', '') || '';
-                                                    // Use dynamic sizing that always fits the container
-                                                    // Start with a base size and let CSS handle the overflow
-                                                    return (
-                                                        <span
-                                                            ref={readingWordRef}
-                                                            className="text-white font-bold tracking-wider px-2"
-                                                            style={{
-                                                                fontSize: 'clamp(1rem, 8vw, 2.5rem)',
-                                                                maxWidth: '100%',
-                                                                wordBreak: 'break-word',
-                                                                textAlign: 'center',
-                                                                lineHeight: '1.2',
-                                                            }}
-                                                        >
-                                                            {word}
-                                                        </span>
-                                                    );
-                                                })()
-                                            )}
-                                            {config.challengeType === 'reading' && (
-                                                <div
-                                                    className={`absolute bottom-1 text-xs ${isReadingWrong ? 'text-red-400' : 'text-gray-400'}`}
-                                                >
-                                                    {spokenText ||
-                                                        (isListening ? t('reading.listening') : t('reading.micOff'))}
-                                                </div>
+                                                <span className="text-white font-bold tracking-wider px-2">
+                                                    {challenge?.question.replace('Write: ', '') || ''}
+                                                </span>
                                             )}
                                         </div>
                                         {config.challengeType === 'math' && (
