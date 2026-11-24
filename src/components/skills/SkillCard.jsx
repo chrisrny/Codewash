@@ -1,9 +1,9 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import ReactDOM from 'react-dom';
 import { Mic, Plus, Minus } from 'lucide-react';
 import SafeImage from '../ui/SafeImage';
 import MobWithAura from '../ui/MobWithAura';
-import ParentalVerificationModal from '../ui/ParentalVerificationModal';
+import CleaningGame from '../games/CleaningGame';
 import MemoryGame from '../games/MemoryGame';
 import MathGame from '../games/MathGame';
 import PatternGame from '../games/PatternGame';
@@ -50,15 +50,6 @@ const SkillCard = ({
     const [isHit, setIsHit] = useState(false);
     const [isReadingWrong, setIsReadingWrong] = useState(false);
     const prevDamageCount = useRef(0);
-
-    // Parental verification modal state for Cleaning skill
-    const [showParentalModal, setShowParentalModal] = useState(false);
-
-    // Handler for when parental verification succeeds for Cleaning skill
-    const handleParentalVerified = useCallback(() => {
-        setShowParentalModal(false);
-        onMathSubmit(challenge?.answer);
-    }, [onMathSubmit, challenge]);
 
     // Calculate HP percentage based on mobHealth/mobMaxHealth for HP bar display
     const mobHealth = data.mobHealth || 100;
@@ -360,12 +351,7 @@ const SkillCard = ({
                                             </button>
                                         )}
                                         {config.challengeType === 'cleaning' && (
-                                            <button
-                                                onClick={() => setShowParentalModal(true)}
-                                                className="w-full bg-green-600 hover:bg-green-500 text-white text-3xl font-bold py-4 rounded shadow-[0_4px_0_#166534] active:shadow-none active:translate-y-[4px] transition-all"
-                                            >
-                                                Complete!
-                                            </button>
+                                            <CleaningGame challenge={challenge} onSuccess={onMathSubmit} />
                                         )}
                                         {config.challengeType !== 'cleaning' &&
                                             config.challengeType !== 'writing' &&
@@ -534,11 +520,6 @@ const SkillCard = ({
                     </div>,
                     document.body
                 )}
-                <ParentalVerificationModal
-                    isOpen={showParentalModal}
-                    onClose={() => setShowParentalModal(false)}
-                    onVerified={handleParentalVerified}
-                />
             </>
         );
     }
@@ -574,11 +555,6 @@ const SkillCard = ({
                 </div>
             )}
             {cardContent}
-            <ParentalVerificationModal
-                isOpen={showParentalModal}
-                onClose={() => setShowParentalModal(false)}
-                onVerified={handleParentalVerified}
-            />
         </div>
     );
 };
