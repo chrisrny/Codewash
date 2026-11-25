@@ -916,8 +916,6 @@ const App = () => {
                     startVoiceListener(targetId);
                 }
             }, 100);
-        } else {
-            setSpokenText(t('reading.micOff'));
         }
     };
 
