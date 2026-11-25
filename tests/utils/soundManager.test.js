@@ -182,6 +182,17 @@ describe('musique de fond', () => {
         expect(lastAudio().volume).toBe(0.1);
     });
 
+    it('changer de playlist relance la musique en cours', () => {
+        vi.spyOn(Math, 'random').mockReturnValue(0);
+        const bgm = sound.getBGMManager();
+        bgm.play();
+
+        bgm.setTracks(['assets/sounds/bgm/piano1.wav']);
+
+        expect(lastAudio().src).toBe('assets/sounds/bgm/piano1.wav');
+        expect(lastAudio().plays).toBe(2);
+    });
+
     it('une seule piste : rejoue la même', () => {
         const bgm = sound.getBGMManager();
         bgm.tracks = ['assets/sounds/bgm/calm1.wav'];

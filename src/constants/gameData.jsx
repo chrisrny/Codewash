@@ -230,6 +230,7 @@ export const THEME_CONFIG = {
         assets: {
             logo: 'assets/themes/minecraft_logo.png',
             cardBack: 'assets/themes/memorycard.jpg',
+            music: ['assets/sounds/bgm/calm1.wav', 'assets/sounds/bgm/calm2.wav', 'assets/sounds/bgm/calm3.wav'],
             mobs: {
                 Zombie: 'assets/mobs/hostile/zombie.png',
                 Creeper: 'assets/mobs/hostile/creeper.png',
@@ -266,7 +267,8 @@ export const THEME_CONFIG = {
         },
         assets: {
             logo: 'assets/themes/kpop_logo.png',
-            cardBack: 'assets/themes/kpop_memorycard.jpg',
+            cardBack: 'assets/themes/kpop.jpg',
+            music: ['assets/sounds/bgm/piano1.wav', 'assets/sounds/bgm/piano2.wav', 'assets/sounds/bgm/piano3.wav'],
             mobs: {},
         },
         skills: {
@@ -287,7 +289,8 @@ export const THEME_CONFIG = {
         },
         assets: {
             logo: 'assets/themes/pokemon_logo.png',
-            cardBack: 'assets/themes/pokemon_memorycard.jpg',
+            cardBack: 'assets/themes/pokemon.jpg',
+            music: ['assets/sounds/bgm/piano1.wav', 'assets/sounds/bgm/piano2.wav', 'assets/sounds/bgm/piano3.wav'],
             mobs: {},
         },
         skills: {
@@ -302,13 +305,14 @@ export const THEME_CONFIG = {
     spy: {
         name: 'Spy',
         style: {
-            backgroundImage: `url('assets/themes/minecraft.png')`,
+            backgroundImage: `url('assets/themes/spy.png')`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
         },
         assets: {
-            logo: 'assets/themes/spy_logo.png',
-            cardBack: 'assets/themes/spy_memorycard.jpg',
+            logo: 'assets/themes/spy.png',
+            cardBack: 'assets/themes/spy.png',
+            music: ['assets/sounds/bgm/calm1.wav', 'assets/sounds/bgm/calm2.wav', 'assets/sounds/bgm/calm3.wav'],
             mobs: {},
         },
         skills: {
@@ -320,6 +324,36 @@ export const THEME_CONFIG = {
             patterns: { name: 'Code Breaking', boss: 'Hacker' },
         },
     },
+    fantasy: {
+        name: 'Fantasy',
+        style: {
+            backgroundImage: `url('assets/themes/fantasy.png')`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+        },
+        assets: {
+            logo: 'assets/themes/fantasy.png',
+            cardBack: 'assets/themes/fantasy.png',
+            music: ['assets/sounds/bgm/calm1.wav', 'assets/sounds/bgm/calm2.wav', 'assets/sounds/bgm/calm3.wav'],
+            mobs: {},
+        },
+        skills: {},
+    },
+    scifi: {
+        name: 'Sci-Fi',
+        style: {
+            backgroundImage: `url('assets/themes/Scifi.png')`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+        },
+        assets: {
+            logo: 'assets/themes/Scifi.png',
+            cardBack: 'assets/themes/Scifi.png',
+            music: ['assets/sounds/bgm/piano1.wav', 'assets/sounds/bgm/piano2.wav', 'assets/sounds/bgm/piano3.wav'],
+            mobs: {},
+        },
+        skills: {},
+    },
 };
 
 export const THEMES_LIST = [
@@ -327,6 +361,8 @@ export const THEMES_LIST = [
     { id: 'kpop', img: 'assets/themes/kpop.jpg' },
     { id: 'pokemon', img: 'assets/themes/pokemon.jpg' },
     { id: 'spy', img: 'assets/themes/spy.png' },
+    { id: 'fantasy', img: 'assets/themes/fantasy.png' },
+    { id: 'scifi', img: 'assets/themes/Scifi.png' },
 ];
 export const BADGE_TIERS = [
     { level: 20, title: 'Wood' },
