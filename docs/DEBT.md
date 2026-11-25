@@ -226,7 +226,7 @@ On découpe `App.jsx` en petites PR. Chaque PR est mesurée juste avant et juste
 | DEBT-09 | GlobalStyles.jsx | 1302 lignes de CSS dans un fichier JS | Moyen | Bas | 1 jour | 3 | Fini : CSS découpé en quatre fichiers importés par `GlobalStyles.jsx` |
 | DEBT-10 | gameData.jsx | Thème Spy avec le fond Minecraft + 4 images qui n'existent pas | Moyen | Haut | 2h | 2 | Fini : références Spy corrigées et tous les assets de thèmes déclarés sont testés |
 | DEBT-11 | gameData.jsx | Noms Minecraft en dur, les thèmes ne changent pas tout | Moyen | Haut | 1 jour | 2 | En cours : noms, images et playlists propres aux thèmes ; restent les effets sonores spécifiques, sans assets fournis |
-| DEBT-12 | MenuDrawer_old.jsx, assets.js, react.svg | Fichiers pas utilisés | Bas | Bas | 30 min | 3 | En cours : `MenuDrawer_old.jsx` supprimé ; `assets.js` et `react.svg` restent à vérifier avant suppression |
+| DEBT-12 | MenuDrawer_old.jsx, assets.js, react.svg | Fichiers pas utilisés | Bas | Bas | 30 min | 3 | Fini : les trois fichiers sans import ont été supprimés |
 | DEBT-13 | build-exe.yml | Une release est créée à chaque push sur main | Moyen | Moyen | 1h | 2 | Fini (release seulement sur tag `v*`) |
 | DEBT-14 | package.json | 31 vulnérabilités npm et vieilles dépendances | Moyen | Moyen | 1 jour | 2 | À faire |
 | DEBT-15 | BugReportModal.jsx | Le bouton bug report ne fait rien | Moyen | Haut | 1 jour | 2 | À faire |
