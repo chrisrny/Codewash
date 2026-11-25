@@ -14,6 +14,9 @@ Chaque PR ajoute sa ligne ici, dans la même PR.
 
 ### Ajouté
 
+- Deux thèmes : Fantasy et Sci-Fi, avec leurs images et playlists.
+- Contrôle CI des lignes du diff : 100 % pour les ajouts et 80 % pour les lignes remplacées.
+- Guides pour ajouter un thème ou un mini-jeu, et ADRs sur la CI et les playlists par thème.
 - `src/services/speech.js` : le micro sorti d'`App.jsx`, avec 12 tests dont 5 sur le vrai jeu avec un faux micro (DEBT-16, #42)
 - `docs/adr/` : les décisions d'architecture, avec les 6 ADRs d'Arthur (tests de caractérisation, `storage.js`, hasard et heure, contrat de la save, découpage d'`App.jsx`, traduction) (#41)
 - Le jeu en français : `src/i18n/fr.json`, une liste des langues dans les réglages, et la langue gardée dans la sauvegarde (`heroLanguage_v1`). 7 tests (#40)
@@ -54,6 +57,9 @@ Chaque PR ajoute sa ligne ici, dans la même PR.
 
 ### Corrigé
 
+- Changer de profil recharge aussi ses statistiques (DEBT-22).
+- Les références d'assets du thème Spy sont valides et le thème change aussi la musique.
+- Les fichiers inutilisés `MenuDrawer_old.jsx`, `assets.js` et `react.svg` sont supprimés (DEBT-12).
 - Simon : une erreur au premier tour arrêtait le jeu sans Game Over ni bouton Retry (DEBT-20, #32)
 - Une sauvegarde cassée dans le localStorage ne fait plus planter le jeu, il remet les noms par défaut (DEBT-03, #28)
 - La release Windows (.exe) était créée à chaque push sur `main`, maintenant seulement sur un tag `v*` (DEBT-13, #27)
