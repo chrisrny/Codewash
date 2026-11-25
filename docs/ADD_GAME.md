@@ -13,12 +13,12 @@ Le même `id` doit être ajouté dans les données de chaque thème, dans `THEME
 Crée `src/components/games/NouveauJeu.jsx`. Le composant reçoit au minimum :
 
 ```jsx
-const NouveauJeu = ({ difficulty, onSuccess }) => {
-    // Appelle onSuccess(answer) quand le joueur a réussi.
+const NouveauJeu = ({ difficulty, challenge, themeData, onSuccess, onFailure }) => {
+    // Appelle onSuccess(answer) pour une réussite et onFailure() pour une erreur pénalisante.
 };
 ```
 
-`onSuccess` est le contrat avec le combat : il transmet la bonne réponse à `App.jsx`, qui applique les dégâts et la progression. Ne modifie pas directement les XP, le mob ou le localStorage dans le mini-jeu.
+Ces cinq props sont le contrat avec le combat. `onSuccess` transmet la bonne réponse à `App.jsx`; `onFailure` envoie `WRONG`. Ne modifie pas directement les XP, le mob ou le localStorage dans le mini-jeu. Un jeu dont l'erreur n'est pas pénalisante, comme Simon, reçoit quand même `onFailure` mais ne l'appelle pas.
 
 Importe ensuite le composant dans `src/components/skills/SkillCard.jsx`, puis affiche-le quand `config.id` correspond au nouvel id. Si son écran a une mise en page spéciale comme `memory`, adapte seulement les conditions nécessaires (mob, barre HP ou réglage de difficulté).
 
