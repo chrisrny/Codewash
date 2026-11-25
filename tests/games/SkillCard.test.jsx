@@ -3,6 +3,7 @@ import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import SkillCard from '../../src/components/skills/SkillCard.jsx';
 import { BASE_ASSETS, SKILL_DATA, THEME_CONFIG } from '../../src/constants/gameData';
+import { setLanguage } from '../../src/i18n';
 
 // Tests de caractérisation des 6 mini-jeux de SkillCard.jsx (DEBT-05, avant le découpage DEBT-06).
 // On affiche la carte comme le fait App.jsx, on clique et on tape comme un joueur,
@@ -105,6 +106,7 @@ afterEach(async () => {
     vi.useRealTimers();
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
+    setLanguage('en');
 });
 
 describe('carte hors combat', () => {
@@ -269,6 +271,15 @@ describe('lecture', () => {
         expect(props.onMathSubmit).toHaveBeenCalledWith('SUN');
     });
 
+    it('traduit les états et le bouton du micro', async () => {
+        setLanguage('fr');
+        await render('reading', { challenge });
+        expect(text()).toContain('Micro désactivé');
+        expect(text()).toContain('Appuie pour parler');
+        await rerender({ isListening: true });
+        expect(text()).toContain('Écoute...');
+    });
+
     it('mot mal prononcé : la case tremble 500 ms', async () => {
         await render('reading', { challenge });
         await rerender({ spokenText: 'MOON' });
@@ -416,6 +427,15 @@ describe('motifs (Simon)', () => {
         await wait(SHOW_FIRST_ROUND);
         expect(text()).toContain('Your turn!');
         expect(sounds()).toContain('assets/sounds/axolotl/c4.wav');
+    });
+
+    it('traduit les indications du jeu Simon', async () => {
+        setLanguage('fr');
+        await render('patterns');
+        expect(text()).toContain('Tour : 0');
+        expect(text()).toContain('Regarde !');
+        await wait(SHOW_FIRST_ROUND);
+        expect(text()).toContain('À toi !');
     });
 
     it('cliquer pendant que la séquence est montrée ne fait rien', async () => {

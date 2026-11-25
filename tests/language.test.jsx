@@ -91,4 +91,13 @@ describe('langue du jeu', () => {
         expect(localStorage.getItem('heroLanguage_v1')).toBe('en');
         expect(pageText()).toContain('Settings');
     });
+
+    it('fermer le rapport de bug referme la fenêtre', async () => {
+        await renderApp();
+        await act(async () => document.querySelector('svg.lucide-bug').closest('button').click());
+
+        expect(pageText()).toContain('Discovered a bug?');
+        await act(async () => findButton('Close').click());
+        expect(pageText()).not.toContain('Discovered a bug?');
+    });
 });

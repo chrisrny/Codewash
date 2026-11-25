@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { BASE_ASSETS } from '../../constants/gameData';
 import { getSfxVolume } from '../../utils/soundManager';
 
-const MathGame = ({ challenge, onSuccess }) => {
+const MathGame = ({ challenge, onSuccess, onFailure }) => {
     const [input, setInput] = useState('');
     const [isWrong, setIsWrong] = useState(false);
     const inputRef = useRef(null);
@@ -28,7 +28,7 @@ const MathGame = ({ challenge, onSuccess }) => {
 
         setIsWrong(true);
         playMismatch();
-        onSuccess('WRONG');
+        onFailure();
         setTimeout(() => {
             setIsWrong(false);
             setInput('');

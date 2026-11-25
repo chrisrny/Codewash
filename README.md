@@ -63,11 +63,12 @@ La CI échoue si une de ces règles casse :
 | Au plus 1,5 % de lignes dupliquées dans `src/` (0,99 % au 25/11) | jscpd | script `duplication` dans `package.json` |
 | Code formaté | Prettier | `.prettierrc.json` |
 | Tous les tests passent, coverage au-dessus des seuils (lignes 74 %, statements 74 %, branches 66 %, fonctions 68 %) | Vitest + coverage v8 | `thresholds` dans `vitest.config.js` |
+| Lignes ajoutées couvertes à 100 %, lignes remplacées à 80 % minimum | LCOV + script local | `scripts/check-diff-coverage.js` |
 | Le jeu build | Vite | |
 
 Les seuils ne font que monter : quand une PR améliore la coverage ou retire une fonction trop complexe, on remonte le seuil (ou on baisse `--max-warnings`) dans la même PR. Baisser un seuil, c'est de la dette : on l'écrit dans `docs/DEBT.md` avec la raison.
 
-La CI tourne sur les runners self-hosted fournis par Epitech (`runs-on: self-hosted`) : les runners hébergés par GitHub (`ubuntu-latest`) ne démarrent pas sur l'orga, faute de crédits.
+La CI tourne sur les runners self-hosted fournis par Epitech (`runs-on: self-hosted`) : les runners hébergés par GitHub (`ubuntu-latest`) ne démarrent pas sur l'orga, faute de crédits. CodeQL complète ces contrôles avec une analyse statique.
 
 Pour lancer les mêmes vérifications en local avant de push :
 

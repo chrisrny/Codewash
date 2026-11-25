@@ -163,6 +163,16 @@ describe('micro dans le jeu (caractérisation)', () => {
         expect(pageText()).toContain('Listening...');
     });
 
+    it('arrêter le micro affiche son état inactif', async () => {
+        await renderApp();
+        await click('Enchant!');
+        const micButton = document.querySelector('button.border-red-500');
+
+        await act(async () => micButton.click());
+
+        expect(pageText()).toContain('Mic Off');
+    });
+
     it('dire le bon mot (minuscules, avec un point) : le mob perd de la vie', async () => {
         await renderApp();
         await click('Enchant!');

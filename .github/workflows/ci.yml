@@ -7,6 +7,7 @@ on:
       - dev
 
 permissions:
+  actions: read
   contents: read
 
 # Les runners self-hosted sont partagés entre les équipes : un nouveau push annule le run en cours
@@ -15,6 +16,23 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  static-analysis:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+
+      - name: Analyze code
+        uses: github/codeql-action/analyze@v3
+        with:
+          upload: never
+
   ci:
     # Les runners hébergés par GitHub sont bloqués sur l'orga Epitech (facturation),
     # on passe par les runners self-hosted fournis par l'école
@@ -23,6 +41,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -47,6 +67,10 @@ jobs:
 
       - name: Tests + coverage thresholds
         run: npm run coverage
+
+      - name: Diff coverage
+        if: github.event_name == 'pull_request'
+        run: node scripts/check-diff-coverage.js "${{ github.event.pull_request.base.sha }}" "${{ github.sha }}"
 
       - name: Coverage summary
         if: always()

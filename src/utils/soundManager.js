@@ -118,6 +118,16 @@ class BGMManager {
         }
     }
 
+    setTracks(tracks) {
+        if (!Array.isArray(tracks) || tracks.length === 0) return;
+        this.tracks = [...tracks];
+        this.currentTrackIndex = this.getRandomTrack();
+        if (!this.audio) return;
+        this.audio.src = this.tracks[this.currentTrackIndex];
+        this.audio.volume = this.volume;
+        if (this.isPlaying) this.audio.play().catch(() => {});
+    }
+
     getRandomTrack() {
         // Get a random track that's different from the current one
         const availableIndices = this.tracks.map((_, i) => i).filter((i) => i !== this.currentTrackIndex);

@@ -24,6 +24,14 @@ export function addErrorLine(type, values) {
     if (lines.length > MAX_LINES) lines.shift();
 }
 
+export function logError(error) {
+    addErrorLine('error', [error]);
+}
+
+export function clearErrorLog() {
+    lines = [];
+}
+
 function onCrash(event) {
     addErrorLine('crash', [event.message]);
 }

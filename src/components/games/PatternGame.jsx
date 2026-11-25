@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import SafeImage from '../ui/SafeImage';
 import { BASE_ASSETS, DIFFICULTY_CONTENT } from '../../constants/gameData';
 import { getSfxVolume, playClick } from '../../utils/soundManager';
+import { t } from '../../i18n';
 
 const NOTE_BY_COLOR = {
     Pink: 'c4',
@@ -133,9 +134,9 @@ const PatternGame = ({ difficulty, onSuccess }) => {
     return (
         <div className="w-full flex flex-col items-center gap-1">
             <div className="text-white text-lg font-bold py-1">
-                Round: {completedRounds}{' '}
-                {isShowingSequence && <span className="text-yellow-400 animate-pulse">Watch!</span>}
-                {!isShowingSequence && isGameActive && <span className="text-green-400">Your turn!</span>}
+                {t('patterns.round', { round: completedRounds })}{' '}
+                {isShowingSequence && <span className="text-yellow-400 animate-pulse">{t('patterns.watch')}</span>}
+                {!isShowingSequence && isGameActive && <span className="text-green-400">{t('patterns.yourTurn')}</span>}
             </div>
             <div className="relative w-[240px] h-[240px]">
                 {colors.map((color, index) => {
@@ -166,13 +167,13 @@ const PatternGame = ({ difficulty, onSuccess }) => {
             {!isGameActive && (
                 <div className="flex flex-col items-center gap-3">
                     <div className="text-red-400 text-lg font-bold animate-pulse">
-                        Game Over! Rounds: {completedRounds}
+                        {t('patterns.gameOver', { rounds: completedRounds })}
                     </div>
                     <button
                         onClick={startGame}
                         className="bg-blue-600 hover:bg-blue-500 text-white text-xl font-bold py-3 px-6 rounded shadow-[0_4px_0_#1e40af] active:shadow-none active:translate-y-[4px] transition-all"
                     >
-                        Retry
+                        {t('patterns.retry')}
                     </button>
                 </div>
             )}

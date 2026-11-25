@@ -16,6 +16,17 @@ export function isContactConfigured(contact = config) {
     return Boolean(contact.webhookUrl);
 }
 
+export function createBugReport(description, context) {
+    return {
+        description: description.trim(),
+        sentAt: new Date().toISOString(),
+        version: import.meta.env.VITE_APP_VERSION ?? 'dev',
+        language: context.language,
+        profile: context.profile,
+        browser: navigator.userAgent,
+    };
+}
+
 // Ce que le joueur a écrit, plus les infos utiles pour retrouver le bug
 export function buildReportText(description) {
     return [
@@ -51,7 +62,23 @@ export function buildReportForm({ description, screenshots = [], withSave, withL
 }
 
 export async function sendBugReport(report, contact = config) {
-    if (!isContactConfigured(contact)) throw new Error('Aucun contact configuré');
-    const response = await fetch(contact.webhookUrl, { method: 'POST', body: buildReportForm(report) });
+    const target = Array.isArray(contact) ? config : contact;
+    if (!isContactConfigured(target)) {
+        throw new Error(
+            Array.isArray(contact) ? 'Le contact bug report n’est pas configuré.' : 'Aucun contact configuré'
+        );
+    }
+    const body = Array.isArray(contact)
+        ? (() => {
+              const form = new FormData();
+              form.append(
+                  'payload_json',
+                  JSON.stringify({ content: `\`\`\`json\n${JSON.stringify(report, null, 2)}\n\`\`\`` })
+              );
+              contact.slice(0, 7).forEach((file, index) => form.append(`files[${index}]`, file));
+              return form;
+          })()
+        : buildReportForm(report);
+    const response = await fetch(target.webhookUrl, { method: 'POST', body });
     if (!response.ok) throw new Error(`Envoi refusé (${response.status})`);
 }

@@ -1,7 +1,9 @@
 import { describe, it, expect, afterEach } from 'vitest';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { t, setLanguage, getLanguage, getLanguages, LANGUAGES } from '../src/i18n/index.js';
 import { ACHIEVEMENTS } from '../src/constants/achievements.js';
-import { THEMES_LIST, BADGE_TIERS, SKILL_DATA } from '../src/constants/gameData.jsx';
+import { THEMES_LIST, THEME_CONFIG, BADGE_TIERS, SKILL_DATA } from '../src/constants/gameData.jsx';
 import {
     getAchievementName,
     getAchievementDescription,
@@ -74,6 +76,19 @@ describe('textes des succès', () => {
 });
 
 describe('fichiers de langue', () => {
+    it('chaque thème sélectionnable a une configuration', () => {
+        expect(THEMES_LIST.map((theme) => theme.id)).toEqual(Object.keys(THEME_CONFIG));
+    });
+
+    it('les images déclarées par les thèmes existent', () => {
+        for (const theme of Object.values(THEME_CONFIG)) {
+            const background = theme.style.backgroundImage.match(/'([^']+)'/)[1];
+            for (const asset of [background, theme.assets.logo, theme.assets.cardBack, ...theme.assets.music]) {
+                expect(existsSync(resolve('public', asset)), asset).toBe(true);
+            }
+        }
+    });
+
     it('chaque succès, palier, thème, badge et compétence du jeu a son texte dans en.json', () => {
         const keys = [];
         for (const id in ACHIEVEMENTS) {

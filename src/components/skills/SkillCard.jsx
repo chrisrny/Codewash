@@ -7,6 +7,7 @@ import ParentalVerificationModal from '../ui/ParentalVerificationModal';
 import MemoryGame from '../games/MemoryGame';
 import MathGame from '../games/MathGame';
 import PatternGame from '../games/PatternGame';
+import { gameProps } from '../games/gameContract';
 import {
     BASE_ASSETS,
     HOSTILE_MOBS,
@@ -19,6 +20,7 @@ import {
 import { getSfxVolume } from '../../utils/soundManager';
 import { calculateXPToLevel } from '../../utils/gameUtils';
 import { AURA_ADJECTIVES } from '../../utils/mobDisplayUtils';
+import { t } from '../../i18n';
 
 const PRESTIGE_LEVEL_THRESHOLD = 20;
 
@@ -225,8 +227,8 @@ const SkillCard = ({
             config.challengeType === 'reading' &&
             isBattling &&
             spokenText &&
-            spokenText !== 'Listening...' &&
-            spokenText !== 'Mic Off'
+            spokenText !== t('reading.listening') &&
+            spokenText !== t('reading.micOff')
         ) {
             // Check if spoken text changed
             if (spokenText !== prevSpokenTextRef.current) {
@@ -351,11 +353,11 @@ const SkillCard = ({
                 {isBattling ? (
                     <div className="flex flex-col h-full animate-in slide-in-from-bottom-10 duration-300">
                         {config.id === 'memory' ? (
-                            <MemoryGame difficulty={difficulty} themeData={themeData} onSuccess={onMathSubmit} />
+                            <MemoryGame {...gameProps({ difficulty, challenge, themeData, onMathSubmit })} />
                         ) : (
                             <div className="flex-1 flex flex-col items-center justify-center">
                                 {config.id === 'patterns' ? (
-                                    <PatternGame difficulty={difficulty} onSuccess={onMathSubmit} />
+                                    <PatternGame {...gameProps({ difficulty, challenge, themeData, onMathSubmit })} />
                                 ) : (
                                     <>
                                         <div
@@ -404,15 +406,15 @@ const SkillCard = ({
                                                 <div
                                                     className={`absolute bottom-1 text-xs ${isReadingWrong ? 'text-red-400' : 'text-gray-400'}`}
                                                 >
-                                                    {spokenText || (isListening ? 'Listening...' : 'Mic Off')}
+                                                    {spokenText ||
+                                                        (isListening ? t('reading.listening') : t('reading.micOff'))}
                                                 </div>
                                             )}
                                         </div>
                                         {config.challengeType === 'math' && (
                                             <MathGame
                                                 key={challenge?.answer}
-                                                challenge={challenge}
-                                                onSuccess={onMathSubmit}
+                                                {...gameProps({ difficulty, challenge, themeData, onMathSubmit })}
                                             />
                                         )}
                                         {config.challengeType === 'writing' && (
@@ -489,7 +491,7 @@ const SkillCard = ({
                                                     <>
                                                         <Mic className="inline text-gray-500" />
                                                         <span className="text-xs uppercase font-bold text-stone-400">
-                                                            Tap to Speak
+                                                            {t('reading.tapToSpeak')}
                                                         </span>
                                                     </>
                                                 )}

@@ -14,6 +14,9 @@ Chaque PR ajoute sa ligne ici, dans la même PR.
 
 ### Ajouté
 
+- Deux thèmes : Fantasy et Sci-Fi, avec leurs images et playlists.
+- Contrôle CI des lignes du diff : 100 % pour les ajouts et 80 % pour les lignes remplacées.
+- Guides pour ajouter un thème ou un mini-jeu, et ADRs sur la CI et les playlists par thème.
 - `docs/RUNBOOK.md` : que faire si ça plante (lancement, save perdue, micro, son, bug report, CI, `.exe`) (#46)
 - Bug report : la popup envoie un rapport complet (description, save, logs d'erreur, captures) à un webhook Discord. Le contact est dans `src/config/bug-report.json`. 17 tests avec un faux `fetch`, doc dans `docs/BUG_REPORT.md` (DEBT-15, #44)
 - `src/services/speech.js` : le micro sorti d'`App.jsx`, avec 12 tests dont 5 sur le vrai jeu avec un faux micro (DEBT-16, #42)
@@ -57,7 +60,9 @@ Chaque PR ajoute sa ligne ici, dans la même PR.
 
 ### Corrigé
 
-- Changer de profil gardait les stats et la bordure de l'ancien profil, et les sauvegardait dans le nouveau (DEBT-22, #45)
+- Changer de profil recharge aussi ses statistiques et sa bordure (DEBT-22).
+- Les références d'assets du thème Spy sont valides et le thème change aussi la musique.
+- Les fichiers inutilisés `MenuDrawer_old.jsx`, `assets.js` et `react.svg` sont supprimés (DEBT-12).
 - Une save cassée n'est plus perdue : le jeu en garde une copie dans `heroSkills_v23_p{N}_broken` avant de repartir de zéro (DEBT-23, #45)
 - Simon : une erreur au premier tour arrêtait le jeu sans Game Over ni bouton Retry (DEBT-20, #32)
 - Une sauvegarde cassée dans le localStorage ne fait plus planter le jeu, il remet les noms par défaut (DEBT-03, #28)

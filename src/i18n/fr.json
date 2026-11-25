@@ -101,10 +101,22 @@
   "skill.memory": "Mémoire",
   "skill.patterns": "Logique",
 
+  "patterns.round": "Tour : {round}",
+  "patterns.watch": "Regarde !",
+  "patterns.yourTurn": "À toi !",
+  "patterns.gameOver": "Fin de partie ! Tours : {rounds}",
+  "patterns.retry": "Rejouer",
+
+  "reading.listening": "Écoute...",
+  "reading.micOff": "Micro désactivé",
+  "reading.tapToSpeak": "Appuie pour parler",
+
   "theme.minecraft": "Minecraft",
   "theme.kpop": "K-Pop Demon Hunters",
   "theme.pokemon": "Pokémon",
   "theme.spy": "Espion",
+  "theme.fantasy": "Fantaisie",
+  "theme.scifi": "Science-fiction",
 
   "badge.Wood": "Bois",
   "badge.Stone": "Pierre",

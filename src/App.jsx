@@ -83,6 +83,7 @@ import { random } from './services/random';
 import { getToday } from './services/clock';
 import { t, setLanguage } from './i18n';
 import { isSpeechAvailable, isCorrectWord, startRecognition, stopRecognition } from './services/speech';
+import { getErrorLog, logError } from './services/errorLog';
 
 // Parent verification privilege constants
 const PARENT_PRIVILEGE_LEVEL = 200;
@@ -91,7 +92,6 @@ const PARENT_PRIVILEGE_BADGES = [1, 2, 3, 4, 5, 6, 7, 8];
 
 // Voice recognition constants
 const MIN_SPOKEN_TEXT_LENGTH = 2;
-const MIC_OFF_TEXT = 'Mic Off';
 // Le micro écoute en anglais, comme les mots de lecture (ils seront traduits plus tard)
 const SPEECH_LANG = 'en-US';
 
@@ -103,6 +103,12 @@ const App = () => {
     const [profileNames, setProfileNames] = useState(() => loadProfileNames());
     const [parentStatus, setParentStatus] = useState(() => loadParentStatus());
     const [playerHealth, setPlayerHealth] = useState(10);
+
+    useEffect(() => {
+        const onError = (event) => logError(event.error ?? event.message);
+        window.addEventListener('error', onError);
+        return () => window.removeEventListener('error', onError);
+    }, []);
 
     const getProfileStats = (id, liveSkills = null) => {
         const initial = {};
@@ -228,6 +234,10 @@ const App = () => {
     useEffect(() => {
         bgmManager.current.setVolume(bgmVol);
     }, [bgmVol]);
+
+    useEffect(() => {
+        bgmManager.current.setTracks(THEME_CONFIG[activeTheme]?.assets.music || THEME_CONFIG.minecraft.assets.music);
+    }, [activeTheme]);
 
     // Update SFX volume in sound manager
     useEffect(() => {
@@ -835,10 +845,10 @@ const App = () => {
         playClick();
         const newSkills = loadSkills(newId);
         const newTheme = loadTheme(newId);
+        const newStats = loadStats(newId);
         setSkills(newSkills);
         setActiveTheme(newTheme);
-        // DEBT-22 : sans ça, les stats et la bordure de l'ancien profil étaient sauvegardées dans le nouveau
-        setStats(loadStats(newId));
+        setStats(newStats);
         setSelectedBorder(loadBorderEffect(newId));
         setBorderColor(loadBorderColor(newId));
         setCurrentProfile(newId);
@@ -889,7 +899,7 @@ const App = () => {
         stopRecognition(recognitionRef.current);
         recognitionRef.current = null;
         setIsListening(false);
-        setSpokenText(MIC_OFF_TEXT);
+        setSpokenText(t('reading.micOff'));
     };
 
     const handleSpeechEnd = (targetId) => {
@@ -906,8 +916,6 @@ const App = () => {
                     startVoiceListener(targetId);
                 }
             }, 100);
-        } else {
-            setSpokenText(MIC_OFF_TEXT);
         }
     };
 
@@ -947,7 +955,7 @@ const App = () => {
             onStart: () => {
                 console.log('[Speech Recognition] Started listening');
                 setIsListening(true);
-                setSpokenText('Listening...');
+                setSpokenText(t('reading.listening'));
             },
             onEnd: () => handleSpeechEnd(targetId),
             onError: handleSpeechError,
@@ -1177,7 +1185,16 @@ const App = () => {
                 onLanguageChange={handleLanguageChange}
             />
             <ResetModal isOpen={isResetOpen} onClose={() => setIsResetOpen(false)} onConfirm={handleReset} />
-            <BugReportModal isOpen={isBugReportOpen} onClose={() => setIsBugReportOpen(false)} />
+            <BugReportModal
+                isOpen={isBugReportOpen}
+                onClose={() => setIsBugReportOpen(false)}
+                context={{
+                    language,
+                    profile: currentProfile,
+                    save: loadProfileSave(currentProfile),
+                    logs: getErrorLog(),
+                }}
+            />
 
             {/* Top Right Buttons */}
             {/* Button dimensions: p-3 (12px) + icon(48px) + p-3 (12px) + border-2*2 (4px) = 76px + 8px gap = 84px spacing */}

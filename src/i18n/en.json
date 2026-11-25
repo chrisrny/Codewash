@@ -101,10 +101,22 @@
   "skill.memory": "Memory",
   "skill.patterns": "Patterns",
 
+  "patterns.round": "Round: {round}",
+  "patterns.watch": "Watch!",
+  "patterns.yourTurn": "Your turn!",
+  "patterns.gameOver": "Game Over! Rounds: {rounds}",
+  "patterns.retry": "Retry",
+
+  "reading.listening": "Listening...",
+  "reading.micOff": "Mic Off",
+  "reading.tapToSpeak": "Tap to Speak",
+
   "theme.minecraft": "Minecraft",
   "theme.kpop": "K-Pop Demon Hunters",
   "theme.pokemon": "Pokemon",
   "theme.spy": "Spy",
+  "theme.fantasy": "Fantasy",
+  "theme.scifi": "Sci-Fi",
 
   "badge.Wood": "Wood",
   "badge.Stone": "Stone",
