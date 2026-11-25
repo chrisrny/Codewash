@@ -5,7 +5,7 @@ Comment on teste CodeWash, et quel test protège quelle partie du jeu.
 ## 1. En bref
 
 - Outils : [Vitest](https://vitest.dev/) avec jsdom (un faux navigateur avec `localStorage`, `document` et `window`), et la coverage avec v8.
-- Les tests sont dans `tests/`, un fichier par partie du jeu. Il y en a 204 au 23/11.
+- Les tests sont dans `tests/`, un fichier par partie du jeu. Il y en a 209 au 25/11.
 - La CI lance `npm run coverage` sur chaque PR. Si un test casse ou si la coverage passe sous les seuils, on ne merge pas.
 
 ```bash
@@ -118,7 +118,13 @@ Tests de `src/services/random.js` et `src/services/clock.js`, créés en #29. Av
 
 ## 5. Partie utils et mini-jeux (Christ)
 
-À compléter par Christ : ce que chaque fichier de `tests/utils/` et `tests/games/SkillCard.test.jsx` fige, et pourquoi.
+Les tests de cette partie appellent les vraies fonctions, avec le hasard et l'audio remplacés quand il faut les rendre déterministes.
+
+- `tests/utils/gameUtils.test.js` fige les mobs, les dégâts, les récompenses de combat et les contenus de chaque difficulté. Il garde aussi le cas connu de la soustraction négative (DEBT-17) pour qu'une correction soit volontaire.
+- `tests/utils/achievementUtils.test.js` protège le déblocage, les paliers, leur progression et l'ajout sans doublon des succès. Il documente le comportement actuel sans compétence (maîtrise au dernier palier).
+- `tests/utils/mobDisplayUtils.test.js` vérifie qu'une aura tirée a toujours un adjectif affichable.
+- `tests/utils/soundManager.test.js` couvre les effets, les sons de mobs et la playlist : volume, pause, reprise, changement de thème et erreur de lecture navigateur (DEBT-08).
+- `tests/games/SkillCard.test.jsx` joue les six mini-jeux à travers leur écran. Il fige les réponses, les erreurs, les délais, les cartes mémoire, la validation parentale et le retry de Simon. C'est le contrat entre une carte de jeu et `App.jsx`.
 
 ## 6. Les comportements bizarres qu'on a figés exprès
 
@@ -136,7 +142,7 @@ Les tests de caractérisation figent aussi les bugs. On ne les corrige pas en do
 
 ## 7. Coverage
 
-Mesurée avec `npm run coverage` le 23/11 :
+Mesurée avec `npm run coverage` le 25/11 :
 
 | Fichier                                  | Lignes | Branches |
 | ---------------------------------------- | ------ | -------- |
