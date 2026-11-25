@@ -119,7 +119,8 @@ describe('sauvegarde', () => {
         expect(localStorage.getItem('heroSkills_v23_p1')).toBe(null);
     });
 
-    it('sauvegarde cassée : le jeu repart au niveau 1 et écrase la save', async () => {
+    // Avant, la save cassée était perdue pour toujours. Maintenant le jeu en garde une copie
+    it('sauvegarde cassée : le jeu repart au niveau 1, mais garde une copie de la save cassée', async () => {
         localStorage.setItem('heroSkills_v23_p1', '{pas du json');
 
         await renderApp();
@@ -127,6 +128,7 @@ describe('sauvegarde', () => {
         const save = readSave('heroSkills_v23_p1');
         expect(save.skills.math.level).toBe(1);
         expect(save.theme).toBe('minecraft');
+        expect(localStorage.getItem('heroSkills_v23_p1_broken')).toBe('{pas du json');
     });
 
     // Avant le refacto, ce test vérifiait que le jeu plantait (DEBT-03)
@@ -144,5 +146,37 @@ describe('sauvegarde', () => {
         await renderApp();
 
         expect(readSave('heroParentStatus_v1')).toEqual({ 1: false, 2: false, 3: false });
+    });
+});
+
+describe('changer de profil (DEBT-22)', () => {
+    // Le nom du profil est affiché sur sa carte (« Mia, »), dans les réglages : cliquer dessus change de profil
+    async function clickProfile(name) {
+        const element = [...document.querySelectorAll('h3')].find((el) => el.textContent === `${name},`);
+        await act(async () => element.click());
+    }
+
+    it('le nouveau profil garde ses propres stats et sa bordure, l ancien ne bouge pas', async () => {
+        localStorage.setItem('heroProfileNames_v1', JSON.stringify({ 1: 'Léo', 2: 'Mia', 3: 'Player 3' }));
+        localStorage.setItem(
+            'heroSkills_v23_p1',
+            JSON.stringify({ skills: {}, theme: 'minecraft', stats: { totalDeaths: 7 } })
+        );
+        localStorage.setItem(
+            'heroSkills_v23_p2',
+            JSON.stringify({ skills: {}, theme: 'spy', stats: { totalDeaths: 1 } })
+        );
+        localStorage.setItem('borderEffect_p1', 'fire');
+        localStorage.setItem('borderEffect_p2', 'frost');
+        await renderApp();
+
+        await clickProfile('Mia');
+
+        expect(localStorage.getItem('currentProfile_v1')).toBe('2');
+        expect(readSave('heroSkills_v23_p2').theme).toBe('spy');
+        expect(readSave('heroSkills_v23_p2').stats.totalDeaths).toBe(1);
+        expect(localStorage.getItem('borderEffect_p2')).toBe('frost');
+        expect(readSave('heroSkills_v23_p1').stats.totalDeaths).toBe(7);
+        expect(localStorage.getItem('borderEffect_p1')).toBe('fire');
     });
 });
