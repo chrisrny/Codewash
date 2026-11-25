@@ -406,7 +406,8 @@ const SkillCard = ({
                                                 <div
                                                     className={`absolute bottom-1 text-xs ${isReadingWrong ? 'text-red-400' : 'text-gray-400'}`}
                                                 >
-                                                    {spokenText || (isListening ? t('reading.listening') : t('reading.micOff'))}
+                                                    {spokenText ||
+                                                        (isListening ? t('reading.listening') : t('reading.micOff'))}
                                                 </div>
                                             )}
                                         </div>

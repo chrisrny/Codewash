@@ -28,7 +28,7 @@ const getTempoDelays = (completedRounds, difficulty) => {
     return { onDelay, offDelay: Math.max(100, Math.round(onDelay * 0.35)) };
 };
 
-const PatternGame = ({ difficulty, onSuccess, onFailure: _onFailure }) => {
+const PatternGame = ({ difficulty, onSuccess }) => {
     const [sequence, setSequence] = useState([]);
     const [playerIndex, setPlayerIndex] = useState(0);
     const [isShowingSequence, setIsShowingSequence] = useState(false);

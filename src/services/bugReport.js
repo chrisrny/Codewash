@@ -64,12 +64,17 @@ export function buildReportForm({ description, screenshots = [], withSave, withL
 export async function sendBugReport(report, contact = config) {
     const target = Array.isArray(contact) ? config : contact;
     if (!isContactConfigured(target)) {
-        throw new Error(Array.isArray(contact) ? 'Le contact bug report n’est pas configuré.' : 'Aucun contact configuré');
+        throw new Error(
+            Array.isArray(contact) ? 'Le contact bug report n’est pas configuré.' : 'Aucun contact configuré'
+        );
     }
     const body = Array.isArray(contact)
         ? (() => {
               const form = new FormData();
-              form.append('payload_json', JSON.stringify({ content: `\`\`\`json\n${JSON.stringify(report, null, 2)}\n\`\`\`` }));
+              form.append(
+                  'payload_json',
+                  JSON.stringify({ content: `\`\`\`json\n${JSON.stringify(report, null, 2)}\n\`\`\`` })
+              );
               contact.slice(0, 7).forEach((file, index) => form.append(`files[${index}]`, file));
               return form;
           })()

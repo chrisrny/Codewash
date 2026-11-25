@@ -10,7 +10,7 @@ const createCards = (pairCount) => {
     return deck.map((color, id) => ({ id, color, img: FRIENDLY_MOBS[color] }));
 };
 
-const MemoryGame = ({ difficulty, themeData, onSuccess, onFailure: _onFailure }) => {
+const MemoryGame = ({ difficulty, themeData, onSuccess }) => {
     const memoryConfig = DIFFICULTY_CONTENT.memory[difficulty] || DIFFICULTY_CONTENT.memory[1];
     const memoryPairs = memoryConfig.pairs || 3;
     const memoryGridCols = memoryConfig.gridCols || 4;
