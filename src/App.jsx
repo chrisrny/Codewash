@@ -837,6 +837,10 @@ const App = () => {
         const newTheme = loadTheme(newId);
         setSkills(newSkills);
         setActiveTheme(newTheme);
+        // DEBT-22 : sans ça, les stats et la bordure de l'ancien profil étaient sauvegardées dans le nouveau
+        setStats(loadStats(newId));
+        setSelectedBorder(loadBorderEffect(newId));
+        setBorderColor(loadBorderColor(newId));
         setCurrentProfile(newId);
     };
     const handleLanguageChange = (code) => {

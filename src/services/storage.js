@@ -65,7 +65,12 @@ export function saveParentStatus(status) {
 export function loadProfileSave(profileId) {
     let key = saveKey(profileId);
     if (!localStorage.getItem(key) && profileId === 1) key = OLD_SAVE_KEY;
-    return readJSON(key, null);
+    const save = readJSON(key, null);
+    // Save cassée : le jeu va repartir au niveau 1 et l'écraser, donc on en garde une copie avant
+    if (save === null && localStorage.getItem(key)) {
+        localStorage.setItem(`${saveKey(profileId)}_broken`, localStorage.getItem(key));
+    }
+    return save;
 }
 
 export function saveProfileSave(profileId, data) {
