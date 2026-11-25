@@ -17,6 +17,8 @@ Chaque PR ajoute sa ligne ici, dans la même PR.
 - Deux thèmes : Fantasy et Sci-Fi, avec leurs images et playlists.
 - Contrôle CI des lignes du diff : 100 % pour les ajouts et 80 % pour les lignes remplacées.
 - Guides pour ajouter un thème ou un mini-jeu, et ADRs sur la CI et les playlists par thème.
+- `docs/RUNBOOK.md` : que faire si ça plante (lancement, save perdue, micro, son, bug report, CI, `.exe`) (#46)
+- Bug report : la popup envoie un rapport complet (description, save, logs d'erreur, captures) à un webhook Discord. Le contact est dans `src/config/bug-report.json`. 17 tests avec un faux `fetch`, doc dans `docs/BUG_REPORT.md` (DEBT-15, #44)
 - `src/services/speech.js` : le micro sorti d'`App.jsx`, avec 12 tests dont 5 sur le vrai jeu avec un faux micro (DEBT-16, #42)
 - `docs/adr/` : les décisions d'architecture, avec les 6 ADRs d'Arthur (tests de caractérisation, `storage.js`, hasard et heure, contrat de la save, découpage d'`App.jsx`, traduction) (#41)
 - Le jeu en français : `src/i18n/fr.json`, une liste des langues dans les réglages, et la langue gardée dans la sauvegarde (`heroLanguage_v1`). 7 tests (#40)
@@ -42,6 +44,7 @@ Chaque PR ajoute sa ligne ici, dans la même PR.
 
 ### Modifié
 
+- README final : ce que fait le jeu, la version de bureau, les seuils à jour et la liste de toutes les docs (#46)
 - Seuils de coverage remontés à 74 % (lignes), 74 % (statements), 66 % (branches) et 68 % (fonctions). `App.jsx` passe de 27 % à 51 % grâce aux tests du micro (#42)
 - Traduction : les succès, les paliers, les thèmes, les badges et les effets de bordure n'ont plus de texte dans le code, tout est dans `en.json` (#39)
 - `App.jsx`, les menus, les réglages et les popups n'ont plus de texte en dur : 56 textes passent par `t()` (#38)
@@ -57,9 +60,10 @@ Chaque PR ajoute sa ligne ici, dans la même PR.
 
 ### Corrigé
 
-- Changer de profil recharge aussi ses statistiques (DEBT-22).
+- Changer de profil recharge aussi ses statistiques et sa bordure (DEBT-22).
 - Les références d'assets du thème Spy sont valides et le thème change aussi la musique.
 - Les fichiers inutilisés `MenuDrawer_old.jsx`, `assets.js` et `react.svg` sont supprimés (DEBT-12).
+- Une save cassée n'est plus perdue : le jeu en garde une copie dans `heroSkills_v23_p{N}_broken` avant de repartir de zéro (DEBT-23, #45)
 - Simon : une erreur au premier tour arrêtait le jeu sans Game Over ni bouton Retry (DEBT-20, #32)
 - Une sauvegarde cassée dans le localStorage ne fait plus planter le jeu, il remet les noms par défaut (DEBT-03, #28)
 - La release Windows (.exe) était créée à chaque push sur `main`, maintenant seulement sur un tag `v*` (DEBT-13, #27)

@@ -67,7 +67,20 @@
   "parent.submit": "Submit",
 
   "bugReport.title": "Discovered a bug?",
-  "bugReport.text": "Whoa... That sucks...",
+  "bugReport.text": "Tell us what happened, we will fix it!",
+  "bugReport.description": "What happened?",
+  "bugReport.placeholder": "I was fighting the boss and...",
+  "bugReport.screenshots": "Add screenshots",
+  "bugReport.screenshotCount": "{count}/{max} screenshots",
+  "bugReport.withSave": "Send my save",
+  "bugReport.withLogs": "Send the game errors",
+  "bugReport.sentTo": "Sent to: {contact}",
+  "bugReport.send": "Send",
+  "bugReport.sending": "Sending...",
+  "bugReport.sent": "Thanks! Your report was sent.",
+  "bugReport.error": "Sending failed. Try again later.",
+  "bugReport.noContact": "No contact is set up. See docs/BUG_REPORT.md.",
+  "bugReport.close": "Close",
 
   "menu.badgeTitle": "{title} - Level {level}",
 

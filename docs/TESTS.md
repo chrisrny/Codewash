@@ -5,7 +5,7 @@ Comment on teste CodeWash, et quel test protège quelle partie du jeu.
 ## 1. En bref
 
 - Outils : [Vitest](https://vitest.dev/) avec jsdom (un faux navigateur avec `localStorage`, `document` et `window`), et la coverage avec v8.
-- Les tests sont dans `tests/`, un fichier par partie du jeu. Il y en a 209 au 25/11.
+- Les tests sont dans `tests/`, un fichier par partie du jeu. Il y en a 223 au 25/11.
 - La CI lance `npm run coverage` sur chaque PR. Si un test casse ou si la coverage passe sous les seuils, on ne merge pas.
 
 ```bash
@@ -64,14 +64,15 @@ Les 7 autres tests de `save.test.jsx` n'ont pas bougé pendant ce refacto. C'est
 
 | Flux                                | Fichier de test (nb de tests)               | Ce qui est figé                                                                 | Qui    |
 | ----------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------- | ------ |
-| Sauvegarde et profils               | `tests/save.test.jsx` (9)                   | Partie neuve, relire une save, vieilles saves, saves cassées, dernier profil    | Arthur |
-| Lecture et écriture du localStorage | `tests/storage.test.js` (23)                | Chaque clé du localStorage, valeurs par défaut, reset d'un profil               | Arthur |
+| Sauvegarde et profils               | `tests/save.test.jsx` (10)                  | Partie neuve, relire une save, vieilles saves, saves cassées, dernier profil, changer de profil | Arthur |
+| Lecture et écriture du localStorage | `tests/storage.test.js` (24)                | Chaque clé du localStorage, valeurs par défaut, reset d'un profil, copie d'une save cassée | Arthur |
 | Format de la save (contrat)         | `tests/save-format.test.jsx` (3)            | Une save complète relue sans perte, les champs et les clés de `docs/SAVE_FORMAT.md` | Arthur |
 | Lecture de la save                  | `tests/profileLoader.test.js` (12)          | Compétences neuves, vieilles saves complétées, thème et stats par défaut        | Arthur |
 | Carrousel des compétences           | `tests/carouselStyle.test.js` (6)           | Place, taille, opacité et clic des 7 cartes, avec et sans combat                | Arthur |
 | Micro et combat de lecture          | `tests/speech.test.jsx` (12)                | Avec un faux micro : le bon mot fait perdre de la vie au mob, mauvais mot, micro refusé, pas de micro. Plus les fonctions de `speech.js` | Arthur |
 | Traduction                          | `tests/i18n.test.js` (10)                   | `t()`, les `{params}`, le retour à l'anglais, chaque langue a toutes les clés, chaque succès / thème / badge a son texte | Arthur |
 | Changer de langue                   | `tests/language.test.jsx` (5)               | Les boutons de langue dans les réglages, le jeu passe en français, la langue est sauvegardée et relue au démarrage | Arthur |
+| Bug report                          | `tests/bugReport.test.jsx` (17)             | Avec un faux `fetch` : l'adresse du contact, le texte du rapport, la save, les logs et les captures joints, l'envoi raté, la popup | Arthur |
 | XP et niveaux                       | `tests/xp-levels.test.js` (10)              | XP pour passer un niveau, XP gagnée, mob / miniboss / boss, difficulté attendue | Arthur |
 | Hasard et heure                     | `tests/random-clock.test.jsx` (11)          | Tirages fixés, le Phantom (apparition, cooldown, départ)                        | Arthur |
 | Combat                              | `tests/utils/gameUtils.test.js` (28)        | Tirage des mobs, dégâts, vie, un mob meurt en 5 coups                           | Christ |
@@ -133,7 +134,8 @@ Les tests de caractérisation figent aussi les bugs. On ne les corrige pas en do
 | Comportement                                                                    | Test                       | Suite                       |
 | ------------------------------------------------------------------------------- | -------------------------- | --------------------------- |
 | Noms de profils cassés : le jeu plantait                                        | `save.test.jsx`            | Corrigé en #28 (DEBT-03)    |
-| Save d'un profil cassée : le jeu repart au niveau 1 et écrase l'ancienne save   | `save.test.jsx`            | Pas encore dans le registre |
+| Save d'un profil cassée : le jeu repart au niveau 1 et écrase l'ancienne save   | `save.test.jsx`            | Corrigé en #45 (DEBT-23) : une copie est gardée dans `_broken` |
+| Changer de profil : les stats et la bordure de l'ancien profil vont dans le nouveau | `save.test.jsx`        | Corrigé en #45 (DEBT-22) : le test échouait avant la correction |
 | Une soustraction peut donner un résultat négatif                                | `gameUtils.test.js`, `SkillCard.test.jsx` | DEBT-17                     |
 | Maîtrise sans aucune compétence = dernier palier (`Math.min()` vaut `Infinity`) | `achievementUtils.test.js` | Pas encore dans le registre |
 | Son bloqué par le navigateur : l'erreur est avalée sans rien dire               | `soundManager.test.js`     | DEBT-08                     |

@@ -67,7 +67,20 @@
   "parent.submit": "Valider",
 
   "bugReport.title": "Tu as trouvé un bug ?",
-  "bugReport.text": "Oh non... C'est nul...",
+  "bugReport.text": "Raconte-nous ce qui s'est passé, on va le réparer !",
+  "bugReport.description": "Qu'est-ce qui s'est passé ?",
+  "bugReport.placeholder": "Je combattais le boss et...",
+  "bugReport.screenshots": "Ajouter des captures d'écran",
+  "bugReport.screenshotCount": "{count}/{max} captures",
+  "bugReport.withSave": "Envoyer ma sauvegarde",
+  "bugReport.withLogs": "Envoyer les erreurs du jeu",
+  "bugReport.sentTo": "Envoyé à : {contact}",
+  "bugReport.send": "Envoyer",
+  "bugReport.sending": "Envoi...",
+  "bugReport.sent": "Merci ! Ton rapport est envoyé.",
+  "bugReport.error": "L'envoi n'a pas marché. Réessaie plus tard.",
+  "bugReport.noContact": "Aucun contact n'est configuré. Voir docs/BUG_REPORT.md.",
+  "bugReport.close": "Fermer",
 
   "menu.badgeTitle": "{title} - Niveau {level}",
 

@@ -849,6 +849,8 @@ const App = () => {
         setSkills(newSkills);
         setActiveTheme(newTheme);
         setStats(newStats);
+        setSelectedBorder(loadBorderEffect(newId));
+        setBorderColor(loadBorderColor(newId));
         setCurrentProfile(newId);
     };
     const handleLanguageChange = (code) => {
