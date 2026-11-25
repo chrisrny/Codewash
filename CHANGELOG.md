@@ -14,6 +14,7 @@ Chaque PR ajoute sa ligne ici, dans la même PR.
 
 ### Ajouté
 
+- Bug report : la popup envoie un rapport complet (description, save, logs d'erreur, captures) à un webhook Discord. Le contact est dans `src/config/bug-report.json`. 17 tests avec un faux `fetch`, doc dans `docs/BUG_REPORT.md` (DEBT-15, #44)
 - `src/services/speech.js` : le micro sorti d'`App.jsx`, avec 12 tests dont 5 sur le vrai jeu avec un faux micro (DEBT-16, #42)
 - `docs/adr/` : les décisions d'architecture, avec les 6 ADRs d'Arthur (tests de caractérisation, `storage.js`, hasard et heure, contrat de la save, découpage d'`App.jsx`, traduction) (#41)
 - Le jeu en français : `src/i18n/fr.json`, une liste des langues dans les réglages, et la langue gardée dans la sauvegarde (`heroLanguage_v1`). 7 tests (#40)

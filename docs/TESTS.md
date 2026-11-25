@@ -5,7 +5,7 @@ Comment on teste CodeWash, et quel test protège quelle partie du jeu.
 ## 1. En bref
 
 - Outils : [Vitest](https://vitest.dev/) avec jsdom (un faux navigateur avec `localStorage`, `document` et `window`), et la coverage avec v8.
-- Les tests sont dans `tests/`, un fichier par partie du jeu. Il y en a 204 au 23/11.
+- Les tests sont dans `tests/`, un fichier par partie du jeu. Il y en a 221 au 23/11.
 - La CI lance `npm run coverage` sur chaque PR. Si un test casse ou si la coverage passe sous les seuils, on ne merge pas.
 
 ```bash
@@ -72,6 +72,7 @@ Les 7 autres tests de `save.test.jsx` n'ont pas bougé pendant ce refacto. C'est
 | Micro et combat de lecture          | `tests/speech.test.jsx` (12)                | Avec un faux micro : le bon mot fait perdre de la vie au mob, mauvais mot, micro refusé, pas de micro. Plus les fonctions de `speech.js` | Arthur |
 | Traduction                          | `tests/i18n.test.js` (10)                   | `t()`, les `{params}`, le retour à l'anglais, chaque langue a toutes les clés, chaque succès / thème / badge a son texte | Arthur |
 | Changer de langue                   | `tests/language.test.jsx` (5)               | Les boutons de langue dans les réglages, le jeu passe en français, la langue est sauvegardée et relue au démarrage | Arthur |
+| Bug report                          | `tests/bugReport.test.jsx` (17)             | Avec un faux `fetch` : l'adresse du contact, le texte du rapport, la save, les logs et les captures joints, l'envoi raté, la popup | Arthur |
 | XP et niveaux                       | `tests/xp-levels.test.js` (10)              | XP pour passer un niveau, XP gagnée, mob / miniboss / boss, difficulté attendue | Arthur |
 | Hasard et heure                     | `tests/random-clock.test.jsx` (11)          | Tirages fixés, le Phantom (apparition, cooldown, départ)                        | Arthur |
 | Combat                              | `tests/utils/gameUtils.test.js` (28)        | Tirage des mobs, dégâts, vie, un mob meurt en 5 coups                           | Christ |

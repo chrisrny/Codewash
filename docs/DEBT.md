@@ -12,7 +12,7 @@
 | `src/components/ui/GlobalStyles.jsx` | 1302 | Tout le CSS dans un seul composant |
 | `src/components/PhantomEvent.jsx` | 150 | Événement aléatoire (Phantom) |
 | `src/components/drawers/` | | Menus : principal, cosmétiques, paramètres |
-| `src/components/modals/` | | Popups : reset, bug report (vide pour l'instant) |
+| `src/components/modals/` | | Popups : reset, bug report (vide au départ, complet depuis #44) |
 | `src/constants/gameData.jsx` | 416 | Données : thèmes, compétences, mobs, mots |
 | `src/constants/achievements.js` | 318 | Liste des succès |
 | `src/utils/gameUtils.js` | 363 | Calculs : dégâts, XP, mobs aléatoires, problèmes de maths |
@@ -229,7 +229,7 @@ On découpe `App.jsx` en petites PR. Chaque PR est mesurée juste avant et juste
 | DEBT-12 | MenuDrawer_old.jsx, assets.js, react.svg | Fichiers pas utilisés | Bas | Bas | 30 min | 3 | À faire |
 | DEBT-13 | build-exe.yml | Une release est créée à chaque push sur main | Moyen | Moyen | 1h | 2 | Fini (release seulement sur tag `v*`) |
 | DEBT-14 | package.json | 31 vulnérabilités npm et vieilles dépendances | Moyen | Moyen | 1 jour | 2 | À faire |
-| DEBT-15 | BugReportModal.jsx | Le bouton bug report ne fait rien | Moyen | Haut | 1 jour | 2 | À faire |
+| DEBT-15 | BugReportModal.jsx | Le bouton bug report ne fait rien | Moyen | Haut | 1 jour | 2 | Fini en code : la popup envoie un rapport complet (save, logs, captures) au webhook de `src/config/bug-report.json`, testé avec un faux `fetch` (`docs/BUG_REPORT.md`). Reste à mettre la vraie URL du webhook |
 | DEBT-16 | App.jsx (micro) | Le micro marche que sur Chrome | Moyen | Moyen | 1 jour | 3 | En cours : le micro passe par `src/services/speech.js` (testé à 100 % avec un faux micro), qui prend `SpeechRecognition` ou `webkitSpeechRecognition`. Sans micro (Firefox), le jeu ne plante pas et affiche « Mic not available ». Reste les textes du micro traduits et l'écoute en `fr-FR` (avec Christ, car ça touche `SkillCard.jsx`) |
 | DEBT-17 | gameUtils.js (generateMathProblem) | Une soustraction peut donner un résultat négatif (« 0 - 1 = ? ») alors que le code dit l'empêcher. Trouvé par les tests de caractérisation | Moyen | Moyen | 15 min | 2 | À faire |
 | DEBT-18 | gameUtils.js, achievementUtils.js, mobDisplayUtils.js, soundManager.js | Fonctions exportées jamais appelées : `getItemsForLength`, `recordLoginDate` (refaite en double dans App.jsx), `generateMobWithAura`, `playMobSay`, `UI_SOUND_NAMES` | Bas | Bas | 30 min | 3 | À faire |
