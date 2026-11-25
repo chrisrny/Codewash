@@ -19,6 +19,7 @@ Le contrat entre le jeu et ce qu'il garde dans le localStorage. Toutes les lectu
 | `borderColor_p{N}`          | Couleur de la bordure (`"#FFD700"`)                                                                       | `"#FFD700"`                        |
 | `phantomEvent_lastSpawn_v1` | Heure de la dernière apparition du Phantom, en millisecondes                                              | `0`                                |
 | `heroLanguage_v1`           | Langue choisie dans les réglages, la même pour les 3 profils (`"fr"`). Écrite seulement quand on la change | `"en"`                             |
+| `heroSkills_v23_p{N}_broken` | Copie brute (texte) de la save du profil N quand elle était cassée, gardée avant que le jeu l'écrase. Écrite seulement dans ce cas | Rien                               |
 
 Le jeu réécrit la save au démarrage, puis à chaque changement (niveau, thème, stats, profil...).
 
@@ -81,7 +82,7 @@ Le jeu doit pouvoir relire les saves des anciennes versions. En lisant `heroSkil
 - `theme` manque : `"minecraft"` ;
 - `stats` manquent ou sont incomplètes : complétées avec des 0 et des listes vides ;
 - le profil 1 n'a pas de save : le jeu lit `heroSkills_v23`, sans l'effacer ;
-- le JSON est cassé : partie neuve, et l'ancienne save est écrasée (comportement figé exprès, voir `docs/TESTS.md` section 6).
+- le JSON est cassé : partie neuve, et l'ancienne save est écrasée. Depuis #45, une copie de la save cassée est gardée avant dans `heroSkills_v23_p{N}_broken`, et elle part dans le bug report (`save.json`). On peut donc encore la réparer à la main.
 
 ## 4. Les tests qui protègent ce contrat
 

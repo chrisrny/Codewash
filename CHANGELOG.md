@@ -55,6 +55,8 @@ Chaque PR ajoute sa ligne ici, dans la même PR.
 
 ### Corrigé
 
+- Changer de profil gardait les stats et la bordure de l'ancien profil, et les sauvegardait dans le nouveau (DEBT-22, #45)
+- Une save cassée n'est plus perdue : le jeu en garde une copie dans `heroSkills_v23_p{N}_broken` avant de repartir de zéro (DEBT-23, #45)
 - Simon : une erreur au premier tour arrêtait le jeu sans Game Over ni bouton Retry (DEBT-20, #32)
 - Une sauvegarde cassée dans le localStorage ne fait plus planter le jeu, il remet les noms par défaut (DEBT-03, #28)
 - La release Windows (.exe) était créée à chaque push sur `main`, maintenant seulement sur un tag `v*` (DEBT-13, #27)

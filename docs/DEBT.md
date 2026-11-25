@@ -236,7 +236,8 @@ On découpe `App.jsx` en petites PR. Chaque PR est mesurée juste avant et juste
 | DEBT-19 | build-exe.yml | Le .exe se build sur un runner Windows hébergé par GitHub (`windows-latest`), bloqué sur l'orga Epitech faute de crédits : pas de .exe ni de release possible en CI pour l'instant. Les runners self-hosted de l'école ne servent qu'à la CI | Moyen | Haut | Dépend de l'école | 2 | Bloqué |
 | DEBT-20 | SkillCard.jsx (Simon) | Une erreur au premier tour arrêtait le jeu sans message « Game Over » ni bouton Retry. Corrigé et couvert par un test de non-régression. | Moyen | Haut | 15 min | 2 | Fini |
 | DEBT-21 | SkillCard.jsx (écriture) | Une mauvaise réponse en écriture n'est pas signalée au jeu (pas de `WRONG` comme en maths), donc pas de pénalité : à décider si c'est voulu | Bas | Haut | 15 min | 3 | À faire |
-| DEBT-22 | App.jsx (`handleSwitchProfile`) | En changeant de profil, le jeu recharge les compétences et le thème mais pas les stats : les stats de l'ancien profil sont sauvegardées dans le nouveau. Trouvé en sortant `loadStats` | Moyen | Haut | 30 min | 2 | À faire |
+| DEBT-22 | App.jsx (`handleSwitchProfile`) | En changeant de profil, le jeu recharge les compétences et le thème mais pas les stats : les stats de l'ancien profil sont sauvegardées dans le nouveau. Trouvé en sortant `loadStats` | Moyen | Haut | 30 min | 2 | Fini en #45 : `handleSwitchProfile` recharge aussi les stats et la bordure (qui avait le même bug). Test dans `save.test.jsx`, rouge avant la correction |
+| DEBT-23 | storage.js (`loadProfileSave`) | Une save cassée (JSON illisible) était écrasée par une partie neuve : l'enfant perdait tout, sans moyen de la récupérer | Haut | Moyen | 30 min | 2 | Fini en #45 : une copie est gardée dans `heroSkills_v23_p{N}_broken` avant d'écraser, et part dans le bug report |
 
 ## 4. Matrice de risque
 
