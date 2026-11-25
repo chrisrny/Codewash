@@ -115,3 +115,13 @@ export function loadLanguage() {
 export function saveLanguage(code) {
     localStorage.setItem(LANGUAGE_KEY, code);
 }
+
+// Toutes les clés du jeu, pour les joindre au bug report (DEBT-15)
+export function exportAllSaves() {
+    const data = {};
+    for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        data[key] = localStorage.getItem(key);
+    }
+    return data;
+}
