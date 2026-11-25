@@ -84,9 +84,15 @@ describe('save d un profil', () => {
         expect(loadProfileSave(2).theme).toBe('spy');
     });
 
-    it('save cassée : null au lieu de planter', () => {
-        localStorage.setItem('heroSkills_v23_p1', '{pas du json');
-        expect(loadProfileSave(1)).toBe(null);
+    it('save cassée : null au lieu de planter, et une copie est gardée dans _broken', () => {
+        localStorage.setItem('heroSkills_v23_p2', '{pas du json');
+        expect(loadProfileSave(2)).toBe(null);
+        expect(localStorage.getItem('heroSkills_v23_p2_broken')).toBe('{pas du json');
+    });
+
+    it('pas de save : pas de copie _broken', () => {
+        expect(loadProfileSave(3)).toBe(null);
+        expect(localStorage.getItem('heroSkills_v23_p3_broken')).toBe(null);
     });
 
     it('profil 1 : lit la vieille clé heroSkills_v23 s il n a pas de save', () => {

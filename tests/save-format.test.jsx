@@ -24,6 +24,7 @@ const KEYS = [
     'borderColor_p1',
     'phantomEvent_lastSpawn_v1',
     'heroLanguage_v1',
+    'heroSkills_v23_p1_broken',
 ];
 
 const SKILL_IDS = ['reading', 'math', 'writing', 'cleaning', 'memory', 'patterns'];
