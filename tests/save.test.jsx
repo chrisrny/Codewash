@@ -119,6 +119,24 @@ describe('sauvegarde', () => {
         expect(localStorage.getItem('heroSkills_v23_p1')).toBe(null);
     });
 
+    it('recharge les stats du profil choisi avant de les sauvegarder', async () => {
+        localStorage.setItem('heroSkills_v23_p1', JSON.stringify({ skills: {} }));
+        localStorage.setItem('heroSkills_v23_p2', JSON.stringify({ skills: {}, stats: { totalDeaths: 8 } }));
+        await renderApp();
+
+        await act(async () => {
+            document.querySelector('button').click();
+        });
+        await act(async () => {
+            Array.from(document.querySelectorAll('h3'))
+                .find((title) => title.textContent.includes('Player 2'))
+                .closest('.cursor-pointer')
+                .click();
+        });
+
+        expect(readSave('heroSkills_v23_p2').stats.totalDeaths).toBe(8);
+    });
+
     it('sauvegarde cassée : le jeu repart au niveau 1 et écrase la save', async () => {
         localStorage.setItem('heroSkills_v23_p1', '{pas du json');
 

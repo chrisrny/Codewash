@@ -835,8 +835,10 @@ const App = () => {
         playClick();
         const newSkills = loadSkills(newId);
         const newTheme = loadTheme(newId);
+        const newStats = loadStats(newId);
         setSkills(newSkills);
         setActiveTheme(newTheme);
+        setStats(newStats);
         setCurrentProfile(newId);
     };
     const handleLanguageChange = (code) => {
