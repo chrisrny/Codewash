@@ -9,7 +9,6 @@ on:
 permissions:
   actions: read
   contents: read
-  security-events: write
 
 # Les runners self-hosted sont partagés entre les équipes : un nouveau push annule le run en cours
 concurrency:
@@ -31,6 +30,8 @@ jobs:
 
       - name: Analyze code
         uses: github/codeql-action/analyze@v3
+        with:
+          upload: never
 
   ci:
     # Les runners hébergés par GitHub sont bloqués sur l'orga Epitech (facturation),
