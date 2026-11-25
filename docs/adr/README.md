@@ -16,8 +16,10 @@ Un ADR explique une décision importante : le problème, ce qu'on a choisi, ce q
 | [0004](0004-contrat-format-save.md) | Le format de la save est un contrat, protégé par un test | Arthur | 20/11 |
 | [0005](0005-decoupage-app-par-petites-pr.md) | Découper `App.jsx` par petites PR mesurées | Arthur | 23/11 |
 | [0006](0006-traduction-t-et-json.md) | Traduction maison : `t()` et un fichier JSON par langue | Arthur | 23/11 |
+| [0007](0007-quality-gates-ci.md) | Qualité contrôlée dans la CI | Christ | 25/11 |
+| [0008](0008-musique-par-theme.md) | Playlist de musique par thème | Christ | 25/11 |
 
-Arthur a pris les numéros 0001 à 0006. Christ continue à partir de 0007, et ajoute ses lignes dans ce tableau.
+Arthur a pris les numéros 0001 à 0006. Christ a ajouté 0007 et 0008, et ajoute ses prochaines décisions dans ce tableau.
 
 ## Modèle
 
