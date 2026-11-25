@@ -7,6 +7,7 @@ import ParentalVerificationModal from '../ui/ParentalVerificationModal';
 import MemoryGame from '../games/MemoryGame';
 import MathGame from '../games/MathGame';
 import PatternGame from '../games/PatternGame';
+import { gameProps } from '../games/gameContract';
 import {
     BASE_ASSETS,
     HOSTILE_MOBS,
@@ -351,11 +352,11 @@ const SkillCard = ({
                 {isBattling ? (
                     <div className="flex flex-col h-full animate-in slide-in-from-bottom-10 duration-300">
                         {config.id === 'memory' ? (
-                            <MemoryGame difficulty={difficulty} themeData={themeData} onSuccess={onMathSubmit} />
+                            <MemoryGame {...gameProps({ difficulty, challenge, themeData, onMathSubmit })} />
                         ) : (
                             <div className="flex-1 flex flex-col items-center justify-center">
                                 {config.id === 'patterns' ? (
-                                    <PatternGame difficulty={difficulty} onSuccess={onMathSubmit} />
+                                    <PatternGame {...gameProps({ difficulty, challenge, themeData, onMathSubmit })} />
                                 ) : (
                                     <>
                                         <div
@@ -411,8 +412,7 @@ const SkillCard = ({
                                         {config.challengeType === 'math' && (
                                             <MathGame
                                                 key={challenge?.answer}
-                                                challenge={challenge}
-                                                onSuccess={onMathSubmit}
+                                                {...gameProps({ difficulty, challenge, themeData, onMathSubmit })}
                                             />
                                         )}
                                         {config.challengeType === 'writing' && (
