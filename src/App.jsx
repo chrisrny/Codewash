@@ -229,6 +229,10 @@ const App = () => {
         bgmManager.current.setVolume(bgmVol);
     }, [bgmVol]);
 
+    useEffect(() => {
+        bgmManager.current.setTracks(THEME_CONFIG[activeTheme]?.assets.music || THEME_CONFIG.minecraft.assets.music);
+    }, [activeTheme]);
+
     // Update SFX volume in sound manager
     useEffect(() => {
         setSfxVolume(sfxVol);
