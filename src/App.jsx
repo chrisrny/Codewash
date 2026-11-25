@@ -92,7 +92,6 @@ const PARENT_PRIVILEGE_BADGES = [1, 2, 3, 4, 5, 6, 7, 8];
 
 // Voice recognition constants
 const MIN_SPOKEN_TEXT_LENGTH = 2;
-const MIC_OFF_TEXT = 'Mic Off';
 // Le micro écoute en anglais, comme les mots de lecture (ils seront traduits plus tard)
 const SPEECH_LANG = 'en-US';
 
@@ -898,7 +897,7 @@ const App = () => {
         stopRecognition(recognitionRef.current);
         recognitionRef.current = null;
         setIsListening(false);
-        setSpokenText(MIC_OFF_TEXT);
+        setSpokenText(t('reading.micOff'));
     };
 
     const handleSpeechEnd = (targetId) => {
@@ -916,7 +915,7 @@ const App = () => {
                 }
             }, 100);
         } else {
-            setSpokenText(MIC_OFF_TEXT);
+            setSpokenText(t('reading.micOff'));
         }
     };
 
@@ -956,7 +955,7 @@ const App = () => {
             onStart: () => {
                 console.log('[Speech Recognition] Started listening');
                 setIsListening(true);
-                setSpokenText('Listening...');
+                setSpokenText(t('reading.listening'));
             },
             onEnd: () => handleSpeechEnd(targetId),
             onError: handleSpeechError,
