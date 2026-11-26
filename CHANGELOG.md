@@ -14,6 +14,7 @@ Chaque PR ajoute sa ligne ici, dans la même PR.
 
 ### Ajouté
 
+- Jeu Trivia : 10 questions de l'Open Trivia Database, gestion des erreurs réseau et tests avec API mockée (#50)
 - Deux thèmes : Fantasy et Sci-Fi, avec leurs images et playlists.
 - Contrôle CI des lignes du diff : 100 % pour les ajouts et 80 % pour les lignes remplacées.
 - Guides pour ajouter un thème ou un mini-jeu, et ADRs sur la CI et les playlists par thème.
@@ -44,6 +45,7 @@ Chaque PR ajoute sa ligne ici, dans la même PR.
 
 ### Modifié
 
+- MemoryGame, PatternGame et soundManager utilisent le hasard injectable pour des tests reproductibles (#51)
 - `App.jsx` : les fonds noirs, le toast des niveaux, « YOU DIED » et « LEVEL RESTORED » sortent dans `GameOverlays.jsx` (1485 → 1396 lignes), avec 10 tests (DEBT-01, #48)
 - README final : ce que fait le jeu, la version de bureau, les seuils à jour et la liste de toutes les docs (#46)
 - Seuils de coverage remontés à 74 % (lignes), 74 % (statements), 66 % (branches) et 68 % (fonctions). `App.jsx` passe de 27 % à 51 % grâce aux tests du micro (#42)
