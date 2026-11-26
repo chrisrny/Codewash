@@ -65,11 +65,10 @@ Donc, pour ajouter un succès, un thème ou un effet, il faut aussi ajouter ses 
 
 ## 6. Ce qui n'est pas encore traduit
 
-Au 23/11, `t()` est utilisé dans `App.jsx`, les menus, les réglages, les popups, les succès et les cosmétiques. Il reste :
+Au 23/11, `t()` est utilisé dans `App.jsx`, les menus, les réglages, les popups, les succès et les cosmétiques. Depuis la #47 (25/11), les messages du micro et de Simon aussi. Il reste :
 
 - les textes des compétences affichés dans les mini-jeux : `fantasyName`, `actionName`, `taskDescription` de `SKILL_DATA`, et les noms par thème de `THEME_CONFIG` ;
 - les mini-jeux (`SkillCard.jsx`) et les questions des défis dans `App.jsx` (`Simon Says!`, `Spell it!`...) ;
-- les messages du micro. `Mic Off` sert aussi dans la logique de `SkillCard.jsx`, donc il sera traduit avec le service micro (DEBT-16) ;
 - les mots des mini-jeux de lecture et d'écriture : il faudra une liste de mots par langue, et un micro qui écoute dans la langue choisie. Pour l'instant, le micro écoute toujours en anglais (`en-US`), parce que les mots à lire sont encore en anglais.
 
 Ce qui reste en anglais exprès : les messages `console.error`, qui sont pour le développeur et pas pour le joueur.
