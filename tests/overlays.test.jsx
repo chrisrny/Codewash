@@ -92,6 +92,18 @@ describe('dans le vrai jeu (caractérisation)', () => {
         expect(backdrops()).toHaveLength(0);
     });
 
+    it('pareil pour les cosmétiques et le menu', async () => {
+        await render(<App />);
+
+        for (const icon of ['sparkles', 'menu']) {
+            await click(buttonWithIcon(icon));
+            expect(backdrops()).toHaveLength(1);
+
+            await click(backdrops()[0]);
+            expect(backdrops()).toHaveLength(0);
+        }
+    });
+
     it('pendant un combat, cliquer sur le fond noir arrête le combat et le micro', async () => {
         await render(<App />);
         await click(buttonWithText('Enchant!'));
