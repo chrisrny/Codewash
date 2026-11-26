@@ -61,6 +61,7 @@ Chaque PR ajoute sa ligne ici, dans la même PR.
 
 ### Corrigé
 
+- Bug report : la date du rapport (`createBugReport`) passe par `clock.js` comme le reste du jeu (ADR 0003), avec 1 test. DEBT-16 est gardé en dette : le micro reste en `en-US` tant que les mots à lire sont en anglais (#49)
 - Changer de profil recharge aussi ses statistiques et sa bordure (DEBT-22).
 - Les références d'assets du thème Spy sont valides et le thème change aussi la musique.
 - Les fichiers inutilisés `MenuDrawer_old.jsx`, `assets.js` et `react.svg` sont supprimés (DEBT-12).

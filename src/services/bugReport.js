@@ -19,7 +19,7 @@ export function isContactConfigured(contact = config) {
 export function createBugReport(description, context) {
     return {
         description: description.trim(),
-        sentAt: new Date().toISOString(),
+        sentAt: new Date(now()).toISOString(),
         version: import.meta.env.VITE_APP_VERSION ?? 'dev',
         language: context.language,
         profile: context.profile,
