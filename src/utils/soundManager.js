@@ -2,6 +2,7 @@
  * Sound Manager Utility
  * Centralized sound management for the game including BGM shuffle, UI sounds, and mob sounds.
  */
+import { random } from '../services/random';
 
 // BGM tracks discovered from public/assets/sounds/bgm/
 const BGM_TRACKS = [
@@ -27,7 +28,7 @@ const UI_SOUNDS = {
 
 const defaultDependencies = {
     createAudio: (src) => new Audio(src),
-    random: () => Math.random(),
+    random,
 };
 
 let dependencies = { ...defaultDependencies };

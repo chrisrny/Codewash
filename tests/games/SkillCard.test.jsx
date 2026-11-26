@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client';
 import SkillCard from '../../src/components/skills/SkillCard.jsx';
 import { BASE_ASSETS, SKILL_DATA, THEME_CONFIG } from '../../src/constants/gameData';
 import { setLanguage } from '../../src/i18n';
+import { setRandom } from '../../src/services/random';
 
 // Tests de caractérisation des 6 mini-jeux de SkillCard.jsx (DEBT-05, avant le découpage DEBT-06).
 // On affiche la carte comme le fait App.jsx, on clique et on tape comme un joueur,
@@ -106,6 +107,7 @@ afterEach(async () => {
     vi.useRealTimers();
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
+    setRandom(null);
     setLanguage('en');
 });
 
@@ -407,7 +409,7 @@ describe('motifs (Simon)', () => {
     const SHOW_FIRST_ROUND = 1600;
 
     beforeEach(() => {
-        vi.spyOn(Math, 'random').mockReturnValue(0);
+        setRandom(() => 0);
     });
 
     it('le nombre d’axolotls dépend de la difficulté (1 = 2, 7 = 8)', async () => {
@@ -448,7 +450,7 @@ describe('motifs (Simon)', () => {
     it('séquence réussie : tour suivant et WIN avec des dégâts qui montent (2, puis 3)', async () => {
         await render('patterns');
         await wait(SHOW_FIRST_ROUND);
-        Math.random.mockReturnValue(0.6); // prochain axolotl tiré : Cyan
+        setRandom(() => 0.6); // prochain axolotl tiré : Cyan
         await click(axolotl('Pink'));
         expect(text()).toContain('Round: 1');
         await wait(300);
@@ -466,7 +468,7 @@ describe('motifs (Simon)', () => {
     it('difficulté 7 : chaque tour tire une séquence entièrement nouvelle, plus longue de 1', async () => {
         await render('patterns', { difficulty: 7 });
         await wait(1000);
-        Math.random.mockReturnValue(0.99); // tous les tirages suivants : Black
+        setRandom(() => 0.99); // tous les tirages suivants : Black
         await click(axolotl('Pink'));
         await wait(5000);
         await click(axolotl('Black'));
