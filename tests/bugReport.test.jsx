@@ -2,7 +2,13 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import BugReportModal from '../src/components/modals/BugReportModal.jsx';
-import { buildReportForm, sendBugReport, isContactConfigured, getContact } from '../src/services/bugReport.js';
+import {
+    buildReportForm,
+    createBugReport,
+    sendBugReport,
+    isContactConfigured,
+    getContact,
+} from '../src/services/bugReport.js';
 import { startErrorLog, stopErrorLog, getErrorLog } from '../src/services/errorLog.js';
 import { exportAllSaves } from '../src/services/storage.js';
 import { setNow } from '../src/services/clock.js';
@@ -167,6 +173,12 @@ describe('le rapport', () => {
 
         expect(JSON.parse(form.get('payload_json')).content).toHaveLength(1900);
         expect(await attachedFiles(form)['report.txt'].text()).toContain(long);
+    });
+
+    it('createBugReport prend l heure de clock.js, comme le reste du jeu (ADR 0003)', () => {
+        const report = createBugReport('écran bloqué', { language: 'fr', profile: 2 });
+
+        expect(report.sentAt).toBe('2026-11-23T12:00:00.000Z');
     });
 });
 
