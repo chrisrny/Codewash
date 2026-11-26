@@ -189,16 +189,16 @@ Ce que ça montre :
 
 On découpe `App.jsx` en petites PR. Chaque PR est mesurée juste avant et juste après, sur le même code.
 
-| Mesure                                           | Avant (20/11) | Après PR 1 : lecture de la save | Après PR 2 : carrousel (23/11) | Après le micro : speech.js (23/11) |
-| ------------------------------------------------ | ------------- | ------------------------------- | ------------------------------ | ---------------------------------- |
-| Lignes de `App.jsx`                              | 1633          | 1505                            | 1474                           | 1464                               |
-| Fonctions avec une complexité > 10 (tout `src/`) | 14            | 13                              | 12                             | 12                                 |
-| dont dans `App.jsx`                              | 5             | 4                               | 3                              | 3                                  |
-| Plus grosse complexité dans `App.jsx`            | 31            | 24                              | 24                             | 24                                 |
-| Tests                                            | 156           | 168                             | 175                            | 204                                |
-| Coverage (lignes)                                | 65,0 %        | 65,9 %                          | 66,1 %                         | 74,9 %                             |
-| Coverage d'`App.jsx` (lignes)                    | 31,9 %        | 28,2 %                          | 27,3 %                         | 50,9 %                             |
-| Duplication (jscpd)                              | 1,24 %        | 1,24 %                          | 1,23 %                         | 1,02 %                             |
+| Mesure                                           | Avant (20/11) | Après PR 1 : lecture de la save | Après PR 2 : carrousel (23/11) | Après le micro : speech.js (23/11) | Après PR 3 : petits affichages (26/11) |
+| ------------------------------------------------ | ------------- | ------------------------------- | ------------------------------ | ---------------------------------- | -------------------------------------- |
+| Lignes de `App.jsx`                              | 1633          | 1505                            | 1474                           | 1464                               | 1396                                   |
+| Fonctions avec une complexité > 10 (tout `src/`) | 14            | 13                              | 12                             | 12                                 | 12                                     |
+| dont dans `App.jsx`                              | 5             | 4                               | 3                              | 3                                  | 3                                      |
+| Plus grosse complexité dans `App.jsx`            | 31            | 24                              | 24                             | 24                                 | 24                                     |
+| Tests                                            | 156           | 168                             | 175                            | 204                                | 246                                    |
+| Coverage (lignes)                                | 65,0 %        | 65,9 %                          | 66,1 %                         | 74,9 %                             | 80,4 %                                 |
+| Coverage d'`App.jsx` (lignes)                    | 31,9 %        | 28,2 %                          | 27,3 %                         | 50,9 %                             | 62,1 %                                 |
+| Duplication (jscpd)                              | 1,24 %        | 1,24 %                          | 1,23 %                         | 1,02 %                             | 0,58 %                                 |
 
 - PR 1 : `loadSkills`, `loadTheme` et `loadStats` sortent dans `src/utils/profileLoader.js`, couvert à 100 % par `tests/profileLoader.test.js`. La boucle qui complète les vieilles saves avait une complexité de 31 : elle est coupée en 4 petites fonctions, toutes à 10 ou moins.
 - Le `try/catch` autour de cette boucle est enlevé : depuis #28, `storage.js` renvoie `null` pour une save cassée (DEBT-03), donc ce `catch` ne pouvait plus s'exécuter.
@@ -209,13 +209,15 @@ On découpe `App.jsx` en petites PR. Chaque PR est mesurée juste avant et juste
 - Le micro (DEBT-16) : la création du micro sort dans `src/services/speech.js`, à 100 %. Avant de toucher au code, 5 tests de caractérisation ont figé le micro dans le vrai jeu avec un faux micro (bon mot, mauvais mot, micro refusé, pas de micro). Ils n'ont pas changé pendant le refacto.
 - Entre la PR 2 et le micro, la traduction (#38 à #40) a ajouté 17 lignes à `App.jsx` (1474 → 1491). Le micro en enlève 27 (1491 → 1464). La complexité ne bouge pas : les fonctions du micro n'étaient pas au-dessus de 10.
 - Les tests du micro lancent de vrais combats de lecture : la coverage d'`App.jsx` passe de 27 % à 51 %, et le combat (`handleSuccessHit`) est maintenant en partie testé. Les seuils de la CI sont remontés à 74 / 74 / 66 / 68 %.
-- À venir : les petits affichages (fonds noirs, loot box, « YOU DIED »), puis le combat (`handleSuccessHit`, complexité 17 et 24), qui a maintenant des tests.
+- PR 3 : 4 petits affichages sortent dans `src/components/ui/GameOverlays.jsx`. Le fond noir des 3 menus et du combat était écrit 4 fois, c'est maintenant un seul composant `Backdrop`. Le toast « NIVEAU ATTEINT », « YOU DIED » et « LEVEL RESTORED » sont juste déplacés, sans changer leur JSX. Avant de toucher au code, 4 tests du vrai jeu ont figé le fond noir des réglages, celui du combat (qui arrête le micro) et « YOU DIED » après 10 mauvaises réponses. Ils n'ont pas changé. Un 5e test ferme aussi les cosmétiques et le menu : il a été ajouté après, pour la règle de coverage du diff de la #47, et il passe aussi sur l'ancien code. 5 tests des composants seuls ont été ajoutés.
+- Avant la PR 3, `dev` (26/11, avec la #47 de Christ) avait 1485 lignes dans `App.jsx` (le bug report, #45 et la musique par thème en avaient ajouté 21), 236 tests, 78,7 % de coverage, et 56,9 % pour `App.jsx`. La duplication était déjà à 0,58 % : c'est la #47 qui l'a fait baisser, pas la PR 3.
+- À venir : le combat (`handleSuccessHit`, complexité 17 et 24). Il est maintenant en partie testé par les tests du micro et de « YOU DIED ».
 
 ## 3. Liste de la dette
 
 | ID | Fichier | Problème | Impact | Risque | Effort | Priorité | Statut |
 |---|---|---|---|---|---|---|---|
-| DEBT-01 | App.jsx | Fichier trop gros (1492 lignes, 32 useState), il fait tout | Haut | Haut | 3 jours | 1 | En cours : la lecture de la save est sortie dans `src/utils/profileLoader.js` et le style du carrousel dans `src/utils/carouselStyle.js` (1633 → 1474 lignes). Reste les petits affichages et le combat |
+| DEBT-01 | App.jsx | Fichier trop gros (1492 lignes, 32 useState), il fait tout | Haut | Haut | 3 jours | 1 | En cours : la lecture de la save est sortie dans `src/utils/profileLoader.js` et le style du carrousel dans `src/utils/carouselStyle.js` (1633 → 1474 lignes), le micro dans `speech.js` et les petits affichages dans `GameOverlays.jsx` (→ 1396 lignes). Reste le combat |
 | DEBT-02 | App.jsx, PhantomEvent.jsx | localStorage utilisé partout directement | Haut | Haut | 1 jour | 1 | Fini (tout passe par `src/services/storage.js`) |
 | DEBT-03 | App.jsx (l.51-52) | JSON.parse sans try/catch, une save cassée fait crash le jeu | Haut | Moyen | 1h | 1 | Fini (`try/catch` dans `storage.js`, testé) |
 | DEBT-04 | gameUtils.js, SkillCard.jsx... | Math.random, Date.now et setTimeout en dur, dur à tester | Moyen | Haut | 1 jour | 1 | En cours : `src/services/random.js` et `clock.js` utilisés par gameUtils, mobDisplayUtils, App et PhantomEvent. Reste SkillCard.jsx et soundManager.js (Christ). Les `setTimeout` sont testés avec `vi.useFakeTimers()` |

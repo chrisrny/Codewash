@@ -44,6 +44,7 @@ Chaque PR ajoute sa ligne ici, dans la même PR.
 
 ### Modifié
 
+- `App.jsx` : les fonds noirs, le toast des niveaux, « YOU DIED » et « LEVEL RESTORED » sortent dans `GameOverlays.jsx` (1485 → 1396 lignes), avec 10 tests (DEBT-01, #48)
 - README final : ce que fait le jeu, la version de bureau, les seuils à jour et la liste de toutes les docs (#46)
 - Seuils de coverage remontés à 74 % (lignes), 74 % (statements), 66 % (branches) et 68 % (fonctions). `App.jsx` passe de 27 % à 51 % grâce aux tests du micro (#42)
 - Traduction : les succès, les paliers, les thèmes, les badges et les effets de bordure n'ont plus de texte dans le code, tout est dans `en.json` (#39)

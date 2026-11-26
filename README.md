@@ -60,7 +60,7 @@ La CI échoue si une de ces règles casse :
 | Règle | Outil | Où la changer |
 | --- | --- | --- |
 | Pas d'erreur de lint, au plus 14 warnings (12 au 25/11 : les fonctions trop complexes qui restent) | ESLint, règle `complexity` à 10 | `eslint.config.js`, `--max-warnings` dans `package.json` |
-| Au plus 1,5 % de lignes dupliquées dans `src/` (0,99 % au 25/11) | jscpd | script `duplication` dans `package.json` |
+| Au plus 1,5 % de lignes dupliquées dans `src/` (0,58 % au 26/11) | jscpd | script `duplication` dans `package.json` |
 | Code formaté | Prettier | `.prettierrc.json` |
 | Tous les tests passent, coverage au-dessus des seuils (lignes 74 %, statements 74 %, branches 66 %, fonctions 68 %) | Vitest + coverage v8 | `thresholds` dans `vitest.config.js` |
 | Lignes ajoutées couvertes à 100 %, lignes remplacées à 80 % minimum | LCOV + script local | `scripts/check-diff-coverage.js` |
