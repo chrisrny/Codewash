@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Lock } from 'lucide-react';
 import SafeImage from '../ui/SafeImage';
+import TriviaGame from '../games/TriviaGame';
 import { BADGE_TIERS, BASE_ASSETS, SKILL_DATA } from '../../constants/gameData';
 import { ACHIEVEMENTS, TIER_COLORS } from '../../constants/achievements';
 import {
@@ -21,6 +22,7 @@ const ACHIEVEMENT_GRID_COLUMNS = 6;
 const TOOLTIP_POSITION_THRESHOLD = 4; // Columns >= this show tooltip on left
 
 const MenuDrawer = ({ isOpen, skills, stats }) => {
+    const [isTriviaOpen, setIsTriviaOpen] = useState(false);
     const totalLevels = Object.values(skills).reduce((acc, s) => acc + s.level, 0);
 
     // Calculate total badges earned
@@ -47,10 +49,19 @@ const MenuDrawer = ({ isOpen, skills, stats }) => {
             <div className="p-6 h-full flex flex-col">
                 {/* Header */}
                 <div className="shrink-0 border-b-4 border-stone-600 pb-4 mb-4">
+                    {isTriviaOpen && (
+                        <button
+                            type="button"
+                            onClick={() => setIsTriviaOpen(false)}
+                            className="mb-2 rounded border-2 border-stone-500 px-3 py-2 text-lg font-bold text-white"
+                        >
+                            {t('trivia.back')}
+                        </button>
+                    )}
                     <h2 className="text-5xl text-yellow-400 font-bold uppercase tracking-widest mb-2 drop-shadow-md">
-                        {t('menu.title')}
+                        {isTriviaOpen ? t('trivia.title') : t('menu.title')}
                     </h2>
-                    <div className="flex gap-6 text-stone-400 text-2xl">
+                    <div className={`flex gap-6 text-stone-400 text-2xl ${isTriviaOpen ? 'hidden' : ''}`}>
                         <p>
                             {t('menu.totalLevel')} <span className="text-white font-bold">{totalLevels}</span>
                         </p>
@@ -67,7 +78,14 @@ const MenuDrawer = ({ isOpen, skills, stats }) => {
                 </div>
 
                 {/* Content Area - Single scrollable view */}
-                <div className="flex-1 overflow-y-auto pr-2 scrollbar-hide">
+                <div className={`flex-1 overflow-y-auto pr-2 scrollbar-hide ${isTriviaOpen ? 'hidden' : ''}`}>
+                    <button
+                        type="button"
+                        onClick={() => setIsTriviaOpen(true)}
+                        className="mb-6 w-full rounded-xl border-2 border-yellow-500 bg-stone-800 px-5 py-4 text-left text-xl font-bold text-yellow-300 hover:bg-stone-700"
+                    >
+                        {t('trivia.entry')}
+                    </button>
                     {/* Skill Badges Section */}
                     <div className="grid grid-cols-2 gap-4">
                         {Object.keys(skills).map((key) => {
@@ -326,6 +344,11 @@ const MenuDrawer = ({ isOpen, skills, stats }) => {
                         </div>
                     </div>
                 </div>
+                {isTriviaOpen && (
+                    <div className="flex-1 overflow-y-auto pr-2 scrollbar-hide">
+                        <TriviaGame />
+                    </div>
+                )}
             </div>
         </div>
     );
