@@ -125,6 +125,11 @@ describe('carte hors combat', () => {
         expect(text()).toContain('50%');
     });
 
+    it('applique le style du palier de niveau', async () => {
+        await render('math', { isBattling: false, data: { level: 120, xp: 0, mobHealth: 60, mobMaxHealth: 60 } });
+        expect(document.querySelector('.text-cyan-300')).not.toBeNull();
+    });
+
     it('mob inconnu : affiche un Zombie à la place', async () => {
         await render('math', { isBattling: false, mobName: 'Cow' });
         expect(document.querySelector('img[alt="Zombie"]')).not.toBeNull();
