@@ -2,11 +2,12 @@ import { useState } from 'react';
 import SafeImage from '../ui/SafeImage';
 import { BASE_ASSETS, DIFFICULTY_CONTENT, FRIENDLY_MOBS } from '../../constants/gameData';
 import { getSfxVolume, playClick } from '../../utils/soundManager';
+import { random } from '../../services/random';
 
 const createCards = (pairCount) => {
-    const shuffledMobs = [...Object.keys(FRIENDLY_MOBS)].sort(() => Math.random() - 0.5);
+    const shuffledMobs = [...Object.keys(FRIENDLY_MOBS)].sort(() => random() - 0.5);
     const selectedMobs = shuffledMobs.slice(0, pairCount);
-    const deck = [...selectedMobs, ...selectedMobs].sort(() => Math.random() - 0.5);
+    const deck = [...selectedMobs, ...selectedMobs].sort(() => random() - 0.5);
     return deck.map((color, id) => ({ id, color, img: FRIENDLY_MOBS[color] }));
 };
 

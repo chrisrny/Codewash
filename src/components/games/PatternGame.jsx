@@ -3,6 +3,7 @@ import SafeImage from '../ui/SafeImage';
 import { BASE_ASSETS, DIFFICULTY_CONTENT } from '../../constants/gameData';
 import { getSfxVolume, playClick } from '../../utils/soundManager';
 import { t } from '../../i18n';
+import { random } from '../../services/random';
 
 const NOTE_BY_COLOR = {
     Pink: 'c4',
@@ -89,7 +90,7 @@ const PatternGame = ({ difficulty, onSuccess }) => {
     );
 
     const startGame = useCallback(() => {
-        const nextSequence = [colors[Math.floor(Math.random() * colors.length)]];
+        const nextSequence = [colors[Math.floor(random() * colors.length)]];
         setSequence(nextSequence);
         setPlayerIndex(0);
         setCompletedRounds(0);
@@ -124,8 +125,8 @@ const PatternGame = ({ difficulty, onSuccess }) => {
         setTimeout(() => onSuccess('WIN', Math.round(newRounds * 1.5)), 300);
 
         const nextSequence = config.resetSequence
-            ? Array.from({ length: sequence.length + 1 }, () => colors[Math.floor(Math.random() * colors.length)])
-            : [...sequence, colors[Math.floor(Math.random() * colors.length)]];
+            ? Array.from({ length: sequence.length + 1 }, () => colors[Math.floor(random() * colors.length)])
+            : [...sequence, colors[Math.floor(random() * colors.length)]];
         setSequence(nextSequence);
         setPlayerIndex(0);
         setTimeout(() => playSequence(nextSequence), 800);
