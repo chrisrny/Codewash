@@ -65,6 +65,7 @@ Chaque PR ajoute sa ligne ici, dans la même PR.
 
 ### Corrigé
 
+- Bug report : le webhook Discord de l'équipe est configuré, les rapports arrivent dans le salon. `tests/bugReport.test.js` utilise maintenant un faux contact, pour ne jamais écrire dans le vrai salon (DEBT-15, #56)
 - Micro : contre un boss, un mauvais mot tuait le joueur au lieu de soigner le boss, et la mort n'enlevait pas de niveau. Le micro appelle maintenant le combat à jour, avec 2 tests (DEBT-24, #55)
 - Bug report : la date du rapport (`createBugReport`) passe par `clock.js` comme le reste du jeu (ADR 0003), avec 1 test. DEBT-16 est gardé en dette : le micro reste en `en-US` tant que les mots à lire sont en anglais (#49)
 - Changer de profil recharge aussi ses statistiques et sa bordure (DEBT-22).
