@@ -1,5 +1,10 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { createBugReport, sendBugReport } from '../src/services/bugReport';
+
+// Faux contact au webhook vide : les tests ne doivent jamais envoyer au vrai Discord
+vi.mock('../src/config/bug-report.json', () => ({
+    default: { contactName: 'Équipe test', webhookUrl: '' },
+}));
 
 describe('bugReport', () => {
     it('construit un rapport avec le contexte du jeu', () => {
