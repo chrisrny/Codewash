@@ -5,7 +5,7 @@ Comment on teste CodeWash, et quel test protège quelle partie du jeu.
 ## 1. En bref
 
 - Outils : [Vitest](https://vitest.dev/) avec jsdom (un faux navigateur avec `localStorage`, `document` et `window`), et la coverage avec v8.
-- Les tests sont dans `tests/`, un fichier par partie du jeu. Il y en a 246 au 26/11.
+- Les tests sont dans `tests/`, un fichier par partie du jeu. Il y en a 266 au 27/11.
 - La CI lance `npm run coverage` sur chaque PR. Si un test casse ou si la coverage passe sous les seuils, on ne merge pas.
 
 ```bash
@@ -69,11 +69,13 @@ Les 7 autres tests de `save.test.jsx` n'ont pas bougé pendant ce refacto. C'est
 | Format de la save (contrat)         | `tests/save-format.test.jsx` (3)            | Une save complète relue sans perte, les champs et les clés de `docs/SAVE_FORMAT.md` | Arthur |
 | Lecture de la save                  | `tests/profileLoader.test.js` (12)          | Compétences neuves, vieilles saves complétées, thème et stats par défaut        | Arthur |
 | Carrousel des compétences           | `tests/carouselStyle.test.js` (6)           | Place, taille, opacité et clic des 7 cartes, avec et sans combat                | Arthur |
-| Micro et combat de lecture          | `tests/speech.test.jsx` (12)                | Avec un faux micro : le bon mot fait perdre de la vie au mob, mauvais mot, micro refusé, pas de micro. Plus les fonctions de `speech.js` | Arthur |
+| Micro et combat de lecture          | `tests/speech.test.jsx` (13)                | Avec un faux micro : le bon mot fait perdre de la vie au mob, mauvais mot, micro refusé, pas de micro. Plus les fonctions de `speech.js` | Arthur |
 | Traduction                          | `tests/i18n.test.js` (10)                   | `t()`, les `{params}`, le retour à l'anglais, chaque langue a toutes les clés, chaque succès / thème / badge a son texte | Arthur |
 | Changer de langue                   | `tests/language.test.jsx` (5)               | Les boutons de langue dans les réglages, le jeu passe en français, la langue est sauvegardée et relue au démarrage | Arthur |
 | Petits affichages d'`App.jsx`       | `tests/overlays.test.jsx` (10)              | Le fond noir qui ferme un menu ou arrête le combat, « YOU DIED » après 10 mauvaises réponses, le toast des niveaux, « LEVEL RESTORED » | Arthur |
-| Bug report                          | `tests/bugReport.test.jsx` (17)             | Avec un faux `fetch` : l'adresse du contact, le texte du rapport, la save, les logs et les captures joints, l'envoi raté, la popup | Arthur |
+| Combat dans `App.jsx`               | `tests/combat.test.jsx` (8)                 | Dans le vrai jeu : un coup, un mob battu, un miniboss, le boss du niveau 20 (difficulté, badge, toast), un niveau regagné, une erreur contre un boss, la mort en maths, la mémoire | Arthur |
+| Calculs du combat                   | `tests/utils/combat.test.js` (5)            | Les fonctions de `combat.js` : ménage, mémoire et motifs, badge déjà gagné, difficulté max 7, mort au niveau 1 | Arthur |
+| Bug report                          | `tests/bugReport.test.jsx` (18)             | Avec un faux `fetch` : l'adresse du contact, le texte du rapport, la save, les logs et les captures joints, l'envoi raté, la popup | Arthur |
 | XP et niveaux                       | `tests/xp-levels.test.js` (10)              | XP pour passer un niveau, XP gagnée, mob / miniboss / boss, difficulté attendue | Arthur |
 | Hasard et heure                     | `tests/random-clock.test.jsx` (11)          | Tirages fixés, le Phantom (apparition, cooldown, départ)                        | Arthur |
 | Combat                              | `tests/utils/gameUtils.test.js` (28)        | Tirage des mobs, dégâts, vie, un mob meurt en 5 coups                           | Christ |
@@ -145,18 +147,19 @@ Les tests de caractérisation figent aussi les bugs. On ne les corrige pas en do
 
 ## 7. Coverage
 
-Mesurée avec `npm run coverage` le 25/11 :
+Mesurée avec `npm run coverage` le 27/11 :
 
 | Fichier                                  | Lignes | Branches |
 | ---------------------------------------- | ------ | -------- |
-| Tout `src/`                              | 80,4 % | 71,7 %   |
+| Tout `src/`                              | 87,8 % | 79,2 %   |
 | `src/services/` (storage, random, clock) | 100 %  | 100 %    |
 | `src/utils/` profileLoader, carouselStyle | 100 %  | 100 %    |
 | `src/i18n/index.js`                      | 100 %  | 100 %    |
 | `src/services/speech.js`                 | 100 %  | 100 %    |
-| `src/components/skills/SkillCard.jsx`    | 85,5 % | 80,8 %   |
+| `src/utils/combat.js`                    | 100 %  | 88,7 %   |
+| `src/components/skills/SkillCard.jsx`    | 91,8 % | 82,5 %   |
 | `src/utils/gameUtils.js`                 | 88,1 % | 74,7 %   |
-| `src/App.jsx`                            | 62,1 % | 44,8 %   |
+| `src/App.jsx`                            | 78,0 % | 66,5 %   |
 
 Avec les tests des mini-jeux (#32), `SkillCard.jsx` est passé de 38,8 % à 91,2 % des lignes, et tout `src/` de 53,1 % à 64,9 %.
 
@@ -171,5 +174,5 @@ Le but : 100 % des lignes nouvelles et 80 % des lignes modifiées couvertes par 
 
 ### Ce qui n'est pas encore bien testé
 
-- `App.jsx` (58 %) : l'écran principal et une partie du combat. Les tests du micro et de « YOU DIED » lancent de vrais combats de lecture, ce qui a fait passer `App.jsx` de 27 % à 58 %. Il est découpé petit à petit, chaque morceau sorti arrive avec ses tests (la lecture de la save est déjà sortie dans `profileLoader.js` et le style du carrousel dans `carouselStyle.js`, les deux à 100 %). Sa coverage baisse à chaque morceau sorti, parce que ce qui part était bien testé.
+- `App.jsx` (78 %) : l'écran principal. Le combat est sorti dans `combat.js` (100 %) et figé par `combat.test.jsx`, ce qui a fait passer `App.jsx` de 62 % à 78 %. Restent peu testés : le plein écran, le glisser du carrousel, le Phantom, le réglage de difficulté, la vérification parent et le reset.
 - `MenuDrawer_old.jsx` (0 %) : jamais utilisé, il va être supprimé.
