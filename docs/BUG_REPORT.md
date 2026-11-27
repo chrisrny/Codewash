@@ -57,3 +57,4 @@ Chaque rapport arrive dans le salon : un message avec le début du rapport, et l
 - `src/services/errorLog.js` garde les 100 dernières erreurs (`console.error`, `console.warn` et les plantages de la page). Il est lancé au démarrage dans `src/main.jsx`.
 - `src/components/modals/BugReportModal.jsx` est la popup. Tous ses textes passent par `t()` (anglais et français).
 - `tests/bugReport.test.jsx` : `fetch` est remplacé par un faux, et on vérifie ce qui part (l'adresse, le contenu, les fichiers joints), sans jamais contacter Discord.
+- Le vrai webhook est dans `src/config/bug-report.json` depuis le 27/11. Les tests qui appellent `sendBugReport` (`bugReport.test.jsx` et `bugReport.test.js`) remplacent ce fichier par un faux contact avec `vi.mock` : sinon chaque `npm test` et chaque CI enverraient un message dans le vrai salon.
