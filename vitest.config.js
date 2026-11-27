@@ -18,10 +18,10 @@ export default defineConfig({
             // la CI échoue si elle baisse. On remonte ces chiffres dès qu'une PR de tests les dépasse,
             // on ne les baisse jamais sans l'écrire dans docs/DEBT.md.
             thresholds: {
-                lines: 74,
-                statements: 74,
-                branches: 66,
-                functions: 68,
+                lines: 86,
+                statements: 85,
+                branches: 77,
+                functions: 78,
             },
         },
     },
