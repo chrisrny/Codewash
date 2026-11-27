@@ -46,6 +46,7 @@ Chaque PR ajoute sa ligne ici, dans la même PR.
 
 ### Modifié
 
+- Registre de dette final dans `docs/DEBT.md` : chaque item est fini ou gardé en dette, avec un bilan. Seuils de la CI remontés : 9 warnings au plus, coverage à 86 / 85 / 77 / 78 %. La règle des lignes du diff ne tourne plus que sur les PR vers `dev`, pour que la PR `dev` → `main` ne bloque pas sur du vieux code (#57)
 - `App.jsx` : le combat (`handleSuccessHit`) est coupé en 5 petites fonctions et ses calculs partent dans `combat.js` (1396 → 1132 lignes). Les complexités 17 et 24 disparaissent (DEBT-01, #54)
 - MemoryGame, PatternGame et soundManager utilisent le hasard injectable pour des tests reproductibles (#51)
 - `App.jsx` : les fonds noirs, le toast des niveaux, « YOU DIED » et « LEVEL RESTORED » sortent dans `GameOverlays.jsx` (1485 → 1396 lignes), avec 10 tests (DEBT-01, #48)

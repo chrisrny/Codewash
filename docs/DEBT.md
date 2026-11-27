@@ -225,24 +225,24 @@ On découpe `App.jsx` en petites PR. Chaque PR est mesurée juste avant et juste
 | DEBT-01 | App.jsx | Fichier trop gros (1492 lignes, 32 useState), il fait tout | Haut | Haut | 3 jours | 1 | Plan fini (ADR 0005) : la lecture de la save (`profileLoader.js`), le style du carrousel (`carouselStyle.js`), le micro (`speech.js`), les petits affichages (`GameOverlays.jsx`) et le combat (`combat.js`) sont sortis, 1633 → 1132 lignes. Reste le composant `App` lui-même (32 `useState`, complexité 16) |
 | DEBT-02 | App.jsx, PhantomEvent.jsx | localStorage utilisé partout directement | Haut | Haut | 1 jour | 1 | Fini (tout passe par `src/services/storage.js`) |
 | DEBT-03 | App.jsx (l.51-52) | JSON.parse sans try/catch, une save cassée fait crash le jeu | Haut | Moyen | 1h | 1 | Fini (`try/catch` dans `storage.js`, testé) |
-| DEBT-04 | gameUtils.js, SkillCard.jsx... | Math.random, Date.now et setTimeout en dur, dur à tester | Moyen | Haut | 1 jour | 1 | En cours : `src/services/random.js` et `clock.js` utilisés par gameUtils, mobDisplayUtils, App et PhantomEvent. Reste SkillCard.jsx et soundManager.js (Christ). Les `setTimeout` sont testés avec `vi.useFakeTimers()` |
+| DEBT-04 | gameUtils.js, SkillCard.jsx... | Math.random, Date.now et setTimeout en dur, dur à tester | Moyen | Haut | 1 jour | 1 | Fini : `src/services/random.js` et `clock.js` sont utilisés partout, aussi par les mini-jeux et `soundManager.js` (#29, #51). Il reste un `new Date()` dans `recordLoginDate`, qui n'est jamais appelée (DEBT-18). Les `setTimeout` sont testés avec `vi.useFakeTimers()` |
 | DEBT-05 | tout le projet | Pas de tests, pas de CI | Haut | Haut | 2 jours | 1 | Fini : Vitest, quality gates, CodeQL dans la CI et couverture des lignes du diff. Relance locale : `npm run lint`, `npm run duplication`, `npm run coverage` |
-| DEBT-06 | SkillCard.jsx | 778 lignes, les 6 mini-jeux dans le même fichier | Haut | Moyen | 3 jours | 2 | À faire |
-| DEBT-07 | SkillCard.jsx | Des sons joués sans passer par soundManager | Moyen | Moyen | 2h | 2 | À faire |
-| DEBT-08 | soundManager.js, SkillCard.jsx | Erreurs de son ignorées (.catch vide) | Bas | Moyen | 1h | 3 | À faire |
+| DEBT-06 | SkillCard.jsx | 778 lignes, les 6 mini-jeux dans le même fichier | Haut | Moyen | 3 jours | 2 | Fini : chaque mini-jeu a son fichier dans `src/components/games/` (#43, #53), `SkillCard.jsx` passe de 778 à 562 lignes. Reste le composant `SkillCard` lui-même (complexité 88) |
+| DEBT-07 | MathGame, WritingGame, MemoryGame, PatternGame (avant SkillCard.jsx) | Des sons joués sans passer par soundManager | Moyen | Moyen | 2h | 2 | Gardé en dette : les sons sont partis de `SkillCard.jsx` avec les mini-jeux, mais 5 `new Audio` restent dans les jeux au 27/11 |
+| DEBT-08 | soundManager.js, mini-jeux (avant SkillCard.jsx) | Erreurs de son ignorées (.catch vide) | Bas | Moyen | 1h | 3 | Gardé en dette : 11 `.catch(() => {})` au 27/11. Un son bloqué par le navigateur ne casse pas le jeu, mais l'erreur est perdue (figé par `soundManager.test.js`) |
 | DEBT-09 | GlobalStyles.jsx | 1302 lignes de CSS dans un fichier JS | Moyen | Bas | 1 jour | 3 | Fini : CSS découpé en quatre fichiers importés par `GlobalStyles.jsx` |
 | DEBT-10 | gameData.jsx | Thème Spy avec le fond Minecraft + 4 images qui n'existent pas | Moyen | Haut | 2h | 2 | Fini : références Spy corrigées et tous les assets de thèmes déclarés sont testés |
-| DEBT-11 | gameData.jsx | Noms Minecraft en dur, les thèmes ne changent pas tout | Moyen | Haut | 1 jour | 2 | En cours : noms, images et playlists propres aux thèmes ; restent les effets sonores spécifiques, sans assets fournis |
+| DEBT-11 | gameData.jsx | Noms Minecraft en dur, les thèmes ne changent pas tout | Moyen | Haut | 1 jour | 2 | Gardé en dette : noms, images et playlists propres aux thèmes. Les effets sonores restent ceux de Minecraft, on n'a pas d'autres sons |
 | DEBT-12 | MenuDrawer_old.jsx, assets.js, react.svg | Fichiers pas utilisés | Bas | Bas | 30 min | 3 | Fini : les trois fichiers sans import ont été supprimés |
 | DEBT-13 | build-exe.yml | Une release est créée à chaque push sur main | Moyen | Moyen | 1h | 2 | Fini (release seulement sur tag `v*`) |
-| DEBT-14 | package.json | 31 vulnérabilités npm et vieilles dépendances | Moyen | Moyen | 1 jour | 2 | À faire |
+| DEBT-14 | package.json | 31 vulnérabilités npm et vieilles dépendances | Moyen | Moyen | 1 jour | 2 | Gardé en dette : toujours 31 au 27/11 (`npm audit` : 1 critique, 20 hautes, 9 moyennes, 1 basse). Pas fait à la fin exprès : mettre à jour les dépendances juste avant la soutenance pouvait tout casser |
 | DEBT-15 | BugReportModal.jsx | Le bouton bug report ne fait rien | Moyen | Haut | 1 jour | 2 | Fini : la popup envoie un rapport complet (save, logs, captures) au webhook de `src/config/bug-report.json`, testé avec un faux `fetch` (`docs/BUG_REPORT.md`). Le webhook Discord de l'équipe est configuré depuis le 27/11 (#56) |
 | DEBT-16 | App.jsx (micro) | Le micro marche que sur Chrome | Moyen | Moyen | 1 jour | 3 | Gardé en dette : le micro passe par `src/services/speech.js` (testé à 100 % avec un faux micro), qui prend `SpeechRecognition` ou `webkitSpeechRecognition`. Firefox n'a pas de reconnaissance vocale : le jeu ne plante pas et affiche « Mic not available ». Les textes du micro sont traduits (#47). Le micro écoute en `en-US` exprès : les mots à lire sont en anglais, un micro en `fr-FR` ne les reconnaîtrait plus. Il faudra d'abord des listes de mots par langue (`docs/TRADUCTION.md`) |
-| DEBT-17 | gameUtils.js (generateMathProblem) | Une soustraction peut donner un résultat négatif (« 0 - 1 = ? ») alors que le code dit l'empêcher. Trouvé par les tests de caractérisation | Moyen | Moyen | 15 min | 2 | À faire |
-| DEBT-18 | gameUtils.js, achievementUtils.js, mobDisplayUtils.js, soundManager.js | Fonctions exportées jamais appelées : `getItemsForLength`, `recordLoginDate` (refaite en double dans App.jsx), `generateMobWithAura`, `playMobSay`, `UI_SOUND_NAMES` | Bas | Bas | 30 min | 3 | À faire |
+| DEBT-17 | gameUtils.js (generateMathProblem) | Une soustraction peut donner un résultat négatif (« 0 - 1 = ? ») alors que le code dit l'empêcher. Trouvé par les tests de caractérisation | Moyen | Moyen | 15 min | 2 | Gardé en dette : figé par `gameUtils.test.js` et `SkillCard.test.jsx`, le jeu accepte la réponse négative. À corriger dans une PR à part, qui change ces tests |
+| DEBT-18 | gameUtils.js, achievementUtils.js, mobDisplayUtils.js, soundManager.js, bugReport.js | Fonctions exportées jamais appelées : `getItemsForLength`, `recordLoginDate` (refaite en double dans App.jsx), `generateMobWithAura`, `playMobSay`, `UI_SOUND_NAMES`, `createBugReport`, et le chemin « liste de fichiers » de `sendBugReport` (ajoutés par la #47) | Bas | Bas | 30 min | 3 | Gardé en dette : vérifié le 27/11, aucune n'est appelée dans `src/`. Seuls les tests les utilisent |
 | DEBT-19 | build-exe.yml | Le .exe se build sur un runner Windows hébergé par GitHub (`windows-latest`), bloqué sur l'orga Epitech faute de crédits : pas de .exe ni de release possible en CI pour l'instant. Les runners self-hosted de l'école ne servent qu'à la CI | Moyen | Haut | Dépend de l'école | 2 | Bloqué |
 | DEBT-20 | SkillCard.jsx (Simon) | Une erreur au premier tour arrêtait le jeu sans message « Game Over » ni bouton Retry. Corrigé et couvert par un test de non-régression. | Moyen | Haut | 15 min | 2 | Fini |
-| DEBT-21 | SkillCard.jsx (écriture) | Une mauvaise réponse en écriture n'est pas signalée au jeu (pas de `WRONG` comme en maths), donc pas de pénalité : à décider si c'est voulu | Bas | Haut | 15 min | 3 | À faire |
+| DEBT-21 | WritingGame.jsx (avant SkillCard.jsx) | Une mauvaise réponse en écriture n'est pas signalée au jeu (pas de `WRONG` comme en maths), donc pas de pénalité : à décider si c'est voulu | Bas | Haut | 15 min | 3 | Gardé en dette : `WritingGame` n'a toujours que `onSuccess`. C'est un choix de jeu, à décider avec le client |
 | DEBT-22 | App.jsx (`handleSwitchProfile`) | En changeant de profil, le jeu recharge les compétences et le thème mais pas les stats : les stats de l'ancien profil sont sauvegardées dans le nouveau. Trouvé en sortant `loadStats` | Moyen | Haut | 30 min | 2 | Fini en #45 : `handleSwitchProfile` recharge aussi les stats et la bordure (qui avait le même bug). Test dans `save.test.jsx`, rouge avant la correction |
 | DEBT-23 | storage.js (`loadProfileSave`) | Une save cassée (JSON illisible) était écrasée par une partie neuve : l'enfant perdait tout, sans moyen de la récupérer | Haut | Moyen | 30 min | 2 | Fini en #45 : une copie est gardée dans `heroSkills_v23_p{N}_broken` avant d'écraser, et part dans le bug report |
 | DEBT-24 | App.jsx (micro) | Le micro garde la version de `handleSuccessHit` du début du combat. Au micro, contre un boss, un mauvais mot fait perdre des coeurs au lieu de soigner le boss. Et mourir n'enlève pas de niveau, alors que l'écran affiche « Level -1 ». Les maths et le bouton de secours de la lecture n'ont pas ce bug. Trouvé en écrivant les tests du combat (PR 4) | Moyen | Moyen | 1h | 2 | Fini en #55 : le micro passe par une ref (`spokenTextRef`) qui donne toujours le `handleSpokenText` à jour. 2 tests dans `speech.test.jsx`, rouges avant la correction |
@@ -272,9 +272,30 @@ On commence par le coin en haut à droite (impact haut, probabilité haute) et o
 
 1. Tests et CI d'abord (DEBT-05, DEBT-13) : sans tests on ne voit pas si on casse quelque chose. Fait (PR #4, #23 à #27) : CodeQL, lint, duplication et coverage sont vérifiés à chaque PR.
 2. La sauvegarde (DEBT-03, DEBT-02) : c'est ce qui peut casser le plus facilement. Fait (PR #28).
-3. Le hasard et le temps (DEBT-04) : pour pouvoir tester les jeux. Fait pour l'app (PR #29), reste `SkillCard.jsx` et `soundManager.js`.
-4. Découper App.jsx et SkillCard.jsx (DEBT-01, DEBT-06) : toutes les features passent par ces fichiers. Fait pour `App.jsx` (PR #36, #37, #42, #48 et la PR 4 du combat), voir l'ADR 0005.
-5. Le reste du nettoyage (DEBT-07, 08, 09, 12).
-6. Avec les features : thèmes (DEBT-10, 11) et bug report (DEBT-15).
-7. Les dépendances à la fin (DEBT-14), parce que ça peut tout casser.
+3. Le hasard et le temps (DEBT-04) : pour pouvoir tester les jeux. Fait (PR #29, #51).
+4. Découper App.jsx et SkillCard.jsx (DEBT-01, DEBT-06) : toutes les features passent par ces fichiers. Fait : `App.jsx` (PR #36, #37, #42, #48, #54, voir l'ADR 0005) et les mini-jeux de `SkillCard.jsx` (PR #43, #53).
+5. Le reste du nettoyage (DEBT-07, 08, 09, 12). 09 et 12 faits, 07 et 08 gardés en dette.
+6. Avec les features : thèmes (DEBT-10, 11) et bug report (DEBT-15). 10 et 15 faits, 11 en partie.
+7. Les dépendances à la fin (DEBT-14), parce que ça peut tout casser. Pas fait : trop risqué juste avant la soutenance.
 8. DEBT-16 : on ne le fait pas, on le laisse en dette.
+
+## 6. Bilan final (27/11)
+
+| Statut | Nombre | Items |
+|---|---|---|
+| Fini | 15 | 01, 02, 03, 04, 05, 06, 09, 10, 12, 13, 15, 20, 22, 23, 24 |
+| Gardé en dette | 8 | 07, 08, 11, 14, 16, 17, 18, 21 |
+| Bloqué | 1 | 19 |
+
+Les issues GitHub suivent le registre : celles des items finis sont fermées, celles des items gardés en dette restent ouvertes.
+
+Mesures à la fin (27/11) : 268 tests, 87,8 % de coverage des lignes, 9 fonctions au-dessus de 10 de complexité (14 au départ), 0,70 % de duplication (2,53 % au départ). Les seuils de la CI sont remontés juste sous ces chiffres : 9 warnings au plus, et 86 / 85 / 77 / 78 % de coverage (lignes, statements, branches, fonctions).
+
+Ce qu'on ferait ensuite, dans cet ordre :
+
+1. DEBT-14 : mettre à jour les dépendances, maintenant que les tests couvrent bien le jeu.
+2. DEBT-17 : la soustraction négative, 15 minutes avec un test qui change exprès.
+3. DEBT-07 et DEBT-08 : faire passer les sons des mini-jeux par `soundManager.js`, et noter les erreurs au lieu de les avaler.
+4. Découper les deux gros composants qui restent : `SkillCard` (complexité 88) et `App` (complexité 16, 32 `useState`).
+5. DEBT-18 : supprimer le code jamais appelé.
+6. DEBT-11, DEBT-16, DEBT-21 et DEBT-19 dépendent de choses hors du code : des sons par thème, le navigateur, une décision du client et l'école.

@@ -7,7 +7,7 @@ Le jeu de départ a été codé par une IA, sans tests et sans doc. Ce repo est 
 ## Ce que le jeu sait faire
 
 - 3 profils, sauvegardés dans le navigateur (format dans [`docs/SAVE_FORMAT.md`](docs/SAVE_FORMAT.md))
-- 6 mini-jeux, des succès, des badges, des thèmes et des effets de bordure
+- 6 mini-jeux, un quiz Trivia dans le menu, des succès, des badges, des thèmes et des effets de bordure
 - Anglais et français, au choix dans les Réglages ([`docs/TRADUCTION.md`](docs/TRADUCTION.md))
 - Un bug report : la description, des captures, la save et les erreurs du jeu sont envoyées à l'équipe ([`docs/BUG_REPORT.md`](docs/BUG_REPORT.md))
 
@@ -59,12 +59,14 @@ La CI échoue si une de ces règles casse :
 
 | Règle | Outil | Où la changer |
 | --- | --- | --- |
-| Pas d'erreur de lint, au plus 14 warnings (12 au 25/11 : les fonctions trop complexes qui restent) | ESLint, règle `complexity` à 10 | `eslint.config.js`, `--max-warnings` dans `package.json` |
+| Pas d'erreur de lint, au plus 9 warnings (9 au 27/11 : les fonctions trop complexes qui restent) | ESLint, règle `complexity` à 10 | `eslint.config.js`, `--max-warnings` dans `package.json` |
 | Au plus 1,5 % de lignes dupliquées dans `src/` (0,70 % au 27/11) | jscpd | script `duplication` dans `package.json` |
 | Code formaté | Prettier | `.prettierrc.json` |
-| Tous les tests passent, coverage au-dessus des seuils (lignes 74 %, statements 74 %, branches 66 %, fonctions 68 %) | Vitest + coverage v8 | `thresholds` dans `vitest.config.js` |
-| Lignes ajoutées couvertes à 100 %, lignes remplacées à 80 % minimum | LCOV + script local | `scripts/check-diff-coverage.js` |
+| Tous les tests passent, coverage au-dessus des seuils (lignes 86 %, statements 85 %, branches 77 %, fonctions 78 %) | Vitest + coverage v8 | `thresholds` dans `vitest.config.js` |
+| Lignes ajoutées couvertes à 100 %, lignes remplacées à 80 % minimum (sur les PR vers `dev`) | LCOV + script local | `scripts/check-diff-coverage.js` |
 | Le jeu build | Vite | |
+
+La règle des lignes du diff ne tourne que sur les PR vers `dev`, là où arrive chaque changement. Une PR `dev` → `main` contient tout le projet depuis le début, avec du vieux code d'avant la règle : les autres contrôles tournent quand même dessus.
 
 Les seuils ne font que monter : quand une PR améliore la coverage ou retire une fonction trop complexe, on remonte le seuil (ou on baisse `--max-warnings`) dans la même PR. Baisser un seuil, c'est de la dette : on l'écrit dans `docs/DEBT.md` avec la raison.
 
@@ -97,4 +99,4 @@ npm run build
 ## Équipe
 
 - **Arthur** : sauvegarde, traduction, micro, bug report, découpage d'`App.jsx`, docs
-- **Christ** : tests et découpage des mini-jeux, CI et quality gates, son, thèmes
+- **Christ** : tests et découpage des mini-jeux, CI et quality gates, son, thèmes, quiz Trivia

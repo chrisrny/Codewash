@@ -164,7 +164,7 @@ Mesurée avec `npm run coverage` le 27/11 :
 
 Avec les tests des mini-jeux (#32), `SkillCard.jsx` est passé de 38,8 % à 91,2 % des lignes, et tout `src/` de 53,1 % à 64,9 %.
 
-Les seuils de la CI sont dans `vitest.config.js` : 74 % pour les lignes, 74 % pour les statements, 66 % pour les branches et 68 % pour les fonctions (remontés le 23/11 avec les tests du micro). On les remonte quand la coverage monte, et on ne les baisse jamais.
+Les seuils de la CI sont dans `vitest.config.js` : 86 % pour les lignes, 85 % pour les statements, 77 % pour les branches et 78 % pour les fonctions (remontés le 27/11, juste sous la coverage du jour). On les remonte quand la coverage monte, et on ne les baisse jamais.
 
 ### Code nouveau et code modifié
 
@@ -176,4 +176,3 @@ Le but : 100 % des lignes nouvelles et 80 % des lignes modifiées couvertes par 
 ### Ce qui n'est pas encore bien testé
 
 - `App.jsx` (78 %) : l'écran principal. Le combat est sorti dans `combat.js` (100 %) et figé par `combat.test.jsx`, ce qui a fait passer `App.jsx` de 62 % à 78 %. Restent peu testés : le plein écran, le glisser du carrousel, le Phantom, le réglage de difficulté, la vérification parent et le reset.
-- `MenuDrawer_old.jsx` (0 %) : jamais utilisé, il va être supprimé.

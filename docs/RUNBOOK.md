@@ -70,7 +70,7 @@ Regarder quelle étape a échoué dans l'onglet Actions, puis la relancer en loc
 
 | Étape rouge | Commande en local | Ce qu'on fait |
 | --- | --- | --- |
-| Lint | `npm run lint` | Plus de 14 warnings : une nouvelle fonction a une complexité au-dessus de 10. La couper en petites fonctions |
+| Lint | `npm run lint` | Plus de 9 warnings : une nouvelle fonction a une complexité au-dessus de 10. La couper en petites fonctions |
 | Duplication | `npm run duplication` | Plus de 1,5 % de code copié : mettre le code en double dans une fonction |
 | Format | `npm run format:check` | `npm run format`, puis commit |
 | Tests + coverage | `npm run coverage` | Un test casse : lire le message. La coverage est sous les seuils (`vitest.config.js`) : ajouter des tests. Ne pas baisser un seuil sans l'écrire dans `docs/DEBT.md` |
