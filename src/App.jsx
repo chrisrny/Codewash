@@ -685,6 +685,13 @@ const App = () => {
         }
     };
 
+    // Le micro garde les fonctions du moment où il démarre. Avec cette ref, il appelle toujours
+    // le handleSpokenText du dernier affichage, donc avec le vrai combat en cours (DEBT-24).
+    const spokenTextRef = useRef(handleSpokenText);
+    useEffect(() => {
+        spokenTextRef.current = handleSpokenText;
+    });
+
     const startVoiceListener = (targetId) => {
         if (!isSpeechAvailable()) {
             console.warn('[Speech Recognition] Web Speech API not available');
@@ -702,7 +709,7 @@ const App = () => {
             },
             onEnd: () => handleSpeechEnd(targetId),
             onError: handleSpeechError,
-            onText: (text) => handleSpokenText(text, targetId),
+            onText: (text) => spokenTextRef.current(text, targetId),
         });
     };
 

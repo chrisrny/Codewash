@@ -65,6 +65,7 @@ Chaque PR ajoute sa ligne ici, dans la même PR.
 
 ### Corrigé
 
+- Micro : contre un boss, un mauvais mot tuait le joueur au lieu de soigner le boss, et la mort n'enlevait pas de niveau. Le micro appelle maintenant le combat à jour, avec 2 tests (DEBT-24, #55)
 - Bug report : la date du rapport (`createBugReport`) passe par `clock.js` comme le reste du jeu (ADR 0003), avec 1 test. DEBT-16 est gardé en dette : le micro reste en `en-US` tant que les mots à lire sont en anglais (#49)
 - Changer de profil recharge aussi ses statistiques et sa bordure (DEBT-22).
 - Les références d'assets du thème Spy sont valides et le thème change aussi la musique.

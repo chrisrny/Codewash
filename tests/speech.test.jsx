@@ -213,3 +213,36 @@ describe('micro dans le jeu (caractérisation)', () => {
         expect(pageText()).toContain('Mic not available');
     });
 });
+
+// DEBT-24 : le micro gardait le handleSuccessHit du début du combat.
+// Contre un boss, un mauvais mot tuait le joueur au lieu de soigner le boss, et la mort n'enlevait pas de niveau.
+describe('micro pendant un combat (DEBT-24)', () => {
+    function saveReading(fields) {
+        localStorage.setItem('heroSkills_v23_p1', JSON.stringify({ skills: { reading: fields } }));
+    }
+
+    it('mauvais mot contre un boss : le boss reprend toute sa vie et le joueur ne meurt pas', async () => {
+        saveReading({ level: 20, xp: 0, difficulty: 1, mobHealth: 12, mobMaxHealth: 60 });
+        await renderApp();
+        await click('Enchant!');
+
+        await say('banana');
+        expect(readingMobHealth()).toBe(60);
+
+        for (let i = 0; i < 10; i++) await say(`faux${i}`);
+        expect(pageText()).not.toContain('YOU DIED');
+    });
+
+    it('mort au micro : la lecture perd un niveau, comme en maths', async () => {
+        saveReading({ level: 5, xp: 0, difficulty: 1, mobHealth: 60, mobMaxHealth: 60 });
+        await renderApp();
+        await click('Enchant!');
+
+        for (let i = 0; i < 10; i++) await say(`faux${i}`);
+
+        const reading = JSON.parse(localStorage.getItem('heroSkills_v23_p1')).skills.reading;
+        expect(pageText()).toContain('YOU DIED');
+        expect(reading.level).toBe(4);
+        expect(reading.lostLevel).toBe(true);
+    });
+});

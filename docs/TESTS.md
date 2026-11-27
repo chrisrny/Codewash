@@ -5,7 +5,7 @@ Comment on teste CodeWash, et quel test protège quelle partie du jeu.
 ## 1. En bref
 
 - Outils : [Vitest](https://vitest.dev/) avec jsdom (un faux navigateur avec `localStorage`, `document` et `window`), et la coverage avec v8.
-- Les tests sont dans `tests/`, un fichier par partie du jeu. Il y en a 266 au 27/11.
+- Les tests sont dans `tests/`, un fichier par partie du jeu. Il y en a 268 au 27/11.
 - La CI lance `npm run coverage` sur chaque PR. Si un test casse ou si la coverage passe sous les seuils, on ne merge pas.
 
 ```bash
@@ -69,7 +69,7 @@ Les 7 autres tests de `save.test.jsx` n'ont pas bougé pendant ce refacto. C'est
 | Format de la save (contrat)         | `tests/save-format.test.jsx` (3)            | Une save complète relue sans perte, les champs et les clés de `docs/SAVE_FORMAT.md` | Arthur |
 | Lecture de la save                  | `tests/profileLoader.test.js` (12)          | Compétences neuves, vieilles saves complétées, thème et stats par défaut        | Arthur |
 | Carrousel des compétences           | `tests/carouselStyle.test.js` (6)           | Place, taille, opacité et clic des 7 cartes, avec et sans combat                | Arthur |
-| Micro et combat de lecture          | `tests/speech.test.jsx` (13)                | Avec un faux micro : le bon mot fait perdre de la vie au mob, mauvais mot, micro refusé, pas de micro. Plus les fonctions de `speech.js` | Arthur |
+| Micro et combat de lecture          | `tests/speech.test.jsx` (15)                | Avec un faux micro : le bon mot fait perdre de la vie au mob, mauvais mot, micro refusé, pas de micro, mauvais mot contre un boss et mort au micro (DEBT-24). Plus les fonctions de `speech.js` | Arthur |
 | Traduction                          | `tests/i18n.test.js` (10)                   | `t()`, les `{params}`, le retour à l'anglais, chaque langue a toutes les clés, chaque succès / thème / badge a son texte | Arthur |
 | Changer de langue                   | `tests/language.test.jsx` (5)               | Les boutons de langue dans les réglages, le jeu passe en français, la langue est sauvegardée et relue au démarrage | Arthur |
 | Petits affichages d'`App.jsx`       | `tests/overlays.test.jsx` (10)              | Le fond noir qui ferme un menu ou arrête le combat, « YOU DIED » après 10 mauvaises réponses, le toast des niveaux, « LEVEL RESTORED » | Arthur |
@@ -144,6 +144,7 @@ Les tests de caractérisation figent aussi les bugs. On ne les corrige pas en do
 | Son bloqué par le navigateur : l'erreur est avalée sans rien dire               | `soundManager.test.js`     | DEBT-08                     |
 | Simon : une erreur au premier tour arrêtait le jeu, sans Game Over ni Retry      | `SkillCard.test.jsx`       | Corrigé en #32 (DEBT-20)    |
 | Écriture : une mauvaise réponse n'est pas envoyée au jeu, donc pas de pénalité (en maths, si) | `SkillCard.test.jsx` | DEBT-21 |
+| Micro : contre un boss, un mauvais mot tuait le joueur, et la mort n'enlevait pas de niveau | `speech.test.jsx` | Corrigé en #55 (DEBT-24) : les 2 tests échouaient avant la correction |
 
 ## 7. Coverage
 
@@ -151,7 +152,7 @@ Mesurée avec `npm run coverage` le 27/11 :
 
 | Fichier                                  | Lignes | Branches |
 | ---------------------------------------- | ------ | -------- |
-| Tout `src/`                              | 87,8 % | 79,2 %   |
+| Tout `src/`                              | 87,8 % | 79,1 %   |
 | `src/services/` (storage, random, clock) | 100 %  | 100 %    |
 | `src/utils/` profileLoader, carouselStyle | 100 %  | 100 %    |
 | `src/i18n/index.js`                      | 100 %  | 100 %    |
@@ -159,7 +160,7 @@ Mesurée avec `npm run coverage` le 27/11 :
 | `src/utils/combat.js`                    | 100 %  | 88,7 %   |
 | `src/components/skills/SkillCard.jsx`    | 91,8 % | 82,5 %   |
 | `src/utils/gameUtils.js`                 | 88,1 % | 74,7 %   |
-| `src/App.jsx`                            | 78,0 % | 66,5 %   |
+| `src/App.jsx`                            | 78,1 % | 65,6 %   |
 
 Avec les tests des mini-jeux (#32), `SkillCard.jsx` est passé de 38,8 % à 91,2 % des lignes, et tout `src/` de 53,1 % à 64,9 %.
 
