@@ -216,7 +216,7 @@ On découpe `App.jsx` en petites PR. Chaque PR est mesurée juste avant et juste
 - Un `getRandomMob` du combat était toujours écrasé par le suivant : il est enlevé. Le jeu ne change pas, il y a juste un tirage au hasard en moins.
 - Avant la PR 4, `dev` (27/11, avec les #50 à #53 de Christ) avait 253 tests, 81,7 % de coverage, 11 fonctions au-dessus de 10 et 0,69 % de duplication. La duplication passe à 0,70 % sans nouveau clone : `App.jsx` a moins de lignes, donc les mêmes clones pèsent un peu plus.
 - Le plan de l'ADR 0005 est fini. `App.jsx` garde 32 `useState` et une complexité de 16 pour le composant lui-même : c'est la suite possible, pas prévue avant la soutenance.
-- En écrivant les tests, on a trouvé un bug du micro (DEBT-24). Le refacto ne le change pas.
+- En écrivant les tests, on a trouvé un bug du micro (DEBT-24). Le refacto ne le change pas : il est corrigé à part, en #55.
 
 ## 3. Liste de la dette
 
@@ -245,7 +245,7 @@ On découpe `App.jsx` en petites PR. Chaque PR est mesurée juste avant et juste
 | DEBT-21 | SkillCard.jsx (écriture) | Une mauvaise réponse en écriture n'est pas signalée au jeu (pas de `WRONG` comme en maths), donc pas de pénalité : à décider si c'est voulu | Bas | Haut | 15 min | 3 | À faire |
 | DEBT-22 | App.jsx (`handleSwitchProfile`) | En changeant de profil, le jeu recharge les compétences et le thème mais pas les stats : les stats de l'ancien profil sont sauvegardées dans le nouveau. Trouvé en sortant `loadStats` | Moyen | Haut | 30 min | 2 | Fini en #45 : `handleSwitchProfile` recharge aussi les stats et la bordure (qui avait le même bug). Test dans `save.test.jsx`, rouge avant la correction |
 | DEBT-23 | storage.js (`loadProfileSave`) | Une save cassée (JSON illisible) était écrasée par une partie neuve : l'enfant perdait tout, sans moyen de la récupérer | Haut | Moyen | 30 min | 2 | Fini en #45 : une copie est gardée dans `heroSkills_v23_p{N}_broken` avant d'écraser, et part dans le bug report |
-| DEBT-24 | App.jsx (micro) | Le micro garde la version de `handleSuccessHit` du début du combat. Au micro, contre un boss, un mauvais mot fait perdre des coeurs au lieu de soigner le boss. Et mourir n'enlève pas de niveau, alors que l'écran affiche « Level -1 ». Les maths et le bouton de secours de la lecture n'ont pas ce bug. Trouvé en écrivant les tests du combat (PR 4) | Moyen | Moyen | 1h | 2 | À faire |
+| DEBT-24 | App.jsx (micro) | Le micro garde la version de `handleSuccessHit` du début du combat. Au micro, contre un boss, un mauvais mot fait perdre des coeurs au lieu de soigner le boss. Et mourir n'enlève pas de niveau, alors que l'écran affiche « Level -1 ». Les maths et le bouton de secours de la lecture n'ont pas ce bug. Trouvé en écrivant les tests du combat (PR 4) | Moyen | Moyen | 1h | 2 | Fini en #55 : le micro passe par une ref (`spokenTextRef`) qui donne toujours le `handleSpokenText` à jour. 2 tests dans `speech.test.jsx`, rouges avant la correction |
 
 ## 4. Matrice de risque
 
