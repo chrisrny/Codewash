@@ -14,6 +14,7 @@ Chaque PR ajoute sa ligne ici, dans la même PR.
 
 ### Ajouté
 
+- `src/utils/combat.js` : les calculs du combat sortis d'`App.jsx`, avec 8 tests du combat dans le vrai jeu (`tests/combat.test.jsx`) et 5 tests des fonctions (`tests/utils/combat.test.js`) (DEBT-01, #54)
 - Jeu Trivia : 10 questions de l'Open Trivia Database, gestion des erreurs réseau et tests avec API mockée (#50)
 - Deux thèmes : Fantasy et Sci-Fi, avec leurs images et playlists.
 - Contrôle CI des lignes du diff : 100 % pour les ajouts et 80 % pour les lignes remplacées.
@@ -45,6 +46,7 @@ Chaque PR ajoute sa ligne ici, dans la même PR.
 
 ### Modifié
 
+- `App.jsx` : le combat (`handleSuccessHit`) est coupé en 5 petites fonctions et ses calculs partent dans `combat.js` (1396 → 1132 lignes). Les complexités 17 et 24 disparaissent (DEBT-01, #54)
 - MemoryGame, PatternGame et soundManager utilisent le hasard injectable pour des tests reproductibles (#51)
 - `App.jsx` : les fonds noirs, le toast des niveaux, « YOU DIED » et « LEVEL RESTORED » sortent dans `GameOverlays.jsx` (1485 → 1396 lignes), avec 10 tests (DEBT-01, #48)
 - README final : ce que fait le jeu, la version de bureau, les seuils à jour et la liste de toutes les docs (#46)

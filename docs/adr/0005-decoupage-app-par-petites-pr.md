@@ -38,3 +38,7 @@ Le combat (`handleSuccessHit`) passe en dernier : il a encore peu de tests.
 - Pour le carrousel, l'ancien et le nouveau calcul ont été comparés sur 21 cas avant de brancher : aucune différence.
 - La coverage d'`App.jsx` seul baisse à chaque morceau sorti, parce que ce qui part était bien testé.
 - C'est lent : il reste les petits affichages (fonds noirs, loot box, « YOU DIED ») et le combat.
+
+## Suite (27/11)
+
+Le plan est fini. Après les petits affichages (#48) et le combat (PR 4, `src/utils/combat.js`), `App.jsx` fait 1132 lignes. Il ne reste qu'une fonction au-dessus de 10 : le composant `App` lui-même, à 16. Les mesures de chaque PR sont dans `docs/DEBT.md`.
